@@ -231,7 +231,7 @@ const save=()=>{
   try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}
 };
 /* ── 다른 기기와 맞추기: 날마다 번호(rev)를 매겨, 바꾼 날만 올리고 나머지는 받는다 ── */
-const SERVER="",NKEY="trip2027jan-net";
+const SERVER="https://note-0114.workout-alarm.workers.dev",NKEY="trip2027jan-net";
 let N={pass:"",rev:{},dirty:{}},syncT=0,busy=false,netMsg="";
 try{const n=JSON.parse(localStorage.getItem(NKEY)||"null");if(n)N={...N,...n};else Object.keys(S).forEach(i=>N.dirty[i]=1)}catch(e){}
 const seen=DAYS.map((_,i)=>JSON.stringify(S[i]||null));
