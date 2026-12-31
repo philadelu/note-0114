@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>1월 전국일주</title>
+<meta name="claude:search" content="12박 13일 자동차 국내 일주 일정을 날짜별로 보는 여행 앱입니다. 날짜를 고르면 그날의 시간표가 세로 타임라인으로 먼저 나오고, 식사·찻집·이동·숙소 구분 라벨, 대표 산책로, 주의사항이 함께 보입니다. 장소마다 네이버지도 검색과 전화 연결 링크가 붙어 있고, 맨 아래에서 그날 묵을 숙소를 고급과 가성비 중에 고를 수 있습니다. 지도 탭에서는 그날 자동차 경로와 들르는 곳, 내 위치를 봅니다. 여행 일정표, 트립 플래너와 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f7,#0c1213);
+--surface:light-dark(#ffffff,#151d1f);
+--ink:light-dark(#111a19,#ecf2f1);
+--sub:light-dark(#5b6866,#9aa9a7);
+--faint:light-dark(#8a9694,#6f7e7c);
+--line:light-dark(#e3e8e7,#243032);
+--sea:light-dark(#0b5f69,#5cc0c9);
+--seabg:light-dark(#e6f3f3,#13292b);
+--meal:light-dark(#b4441f,#ff9470);--mealbg:light-dark(#fdeee7,#33201a);
+--tea:light-dark(#86591a,#e3b56a);--teabg:light-dark(#f8f0e1,#2c2416);
+--go:light-dark(#4f5b5a,#a9b6b4);--gobg:light-dark(#eef1f0,#1e2829);
+--stay:light-dark(#2f5aa8,#8fb3f5);--staybg:light-dark(#e9effb,#1a2336);
+--see:light-dark(#0b6b5c,#5fd0b8);--seebg:light-dark(#e4f4f0,#12292a);
+--warn:light-dark(#8a5a00,#f2c46b);--warnbg:light-dark(#fff6e0,#2a2312);--warnline:light-dark(#f0d48a,#4a3c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--sea)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:14px 18px 2px;max-width:640px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;font-size:13px;color:var(--sub)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.chips{position:relative;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scroll-padding-inline:14px;scrollbar-width:none;max-width:640px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;background:var(--surface);color:var(--ink);border-radius:12px;width:62px;min-height:62px;padding:5px 0;cursor:pointer;text-align:center;line-height:1.2;font-weight:600;font-size:12px;color:var(--sub);box-shadow:0 0 0 1px var(--line) inset}
+.chips button b{display:block;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.chips button[aria-current=true] b{color:inherit}
+.chips button small{display:block;font-size:13px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+.chips button[aria-current=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.chips button[aria-current=true] small{color:inherit;opacity:.75}
+</style>
+<header>
+  <h1>1월 전국일주</h1>
+  <p>1/2 토 – 1/14 목 · 12박 13일</p>
+</header>
+<nav aria-label="날짜 선택"><div class="chips" id="chips"></div></nav>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:18px 16px calc(32px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:14px;font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}
+.dh{margin:2px 0 0;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;color:var(--sub)}
+.facts b{color:var(--ink);font-weight:600}
+
+.walk{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:var(--seebg);border-radius:14px;padding:11px 14px}
+.walk .lb{flex:none;font-size:13px;font-weight:700;color:var(--see);padding-top:2px}
+.walk p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+
+.tl{list-style:none;margin:14px 0 0;padding:6px 0;background:var(--surface);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset}
+.ev{display:grid;grid-template-columns:62px 18px 1fr;column-gap:8px;padding:0 14px 0 12px}
+.tm{display:flex;flex-direction:column;align-items:flex-end;font-size:19px;font-weight:700;line-height:1.3;padding:12px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-align:right}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.ev:first-child .rail::before{top:20px}
+.ev:last-child .rail::before{bottom:calc(100% - 20px)}
+.dot{position:relative;margin-top:18px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--c)}
+.bd{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.ev:last-child .bd{border-bottom:0}
+.kind{display:inline-block;font-size:13px;font-weight:700;line-height:1;letter-spacing:0;color:var(--c);background:var(--cb);border-radius:6px;padding:4px 6px;margin-top:4px}
+.tx{font-size:17px;line-height:1.45;font-weight:500;padding-top:1px}
+.tx .par{color:var(--sub);font-weight:400;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acts a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--seabg);color:var(--sea);font-size:15px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.acts a svg{width:16px;height:16px;flex:none}
+.k-meal{--c:var(--meal);--cb:var(--mealbg)}
+.k-tea{--c:var(--tea);--cb:var(--teabg)}
+.k-go{--c:var(--go);--cb:var(--gobg)}
+.k-stay{--c:var(--stay);--cb:var(--staybg)}
+.k-see{--c:var(--see);--cb:var(--seebg)}
+.ev.now .tm{color:var(--sea)}
+.ev.now .dot{background:var(--c)}
+.nowtag{font-size:13px;font-weight:700;color:#fff;background:var(--sea);border-radius:6px;padding:2px 6px;margin-top:4px;line-height:1.3}
+
+.note{margin-top:14px;display:flex;gap:10px;background:var(--warnbg);border:1px solid var(--warnline);border-radius:14px;padding:11px 14px}
+.note .lb{flex:none;font-size:13px;font-weight:700;color:var(--warn);padding-top:2px}
+.note p{margin:0;font-size:15px;line-height:1.5}
+
+.stay{margin-top:28px}
+.stay h3{margin:0 0 8px 4px;font-size:15px;font-weight:700;color:var(--sub)}
+.opts{background:var(--surface);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
+.opt{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.opt:first-child{border-top:0}
+.pick{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:12px 8px 12px 14px;min-height:60px;cursor:pointer}
+.radio{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center}
+.pick[aria-checked=true] .radio{border-color:var(--sea);background:var(--sea)}
+.pick[aria-checked=true] .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--surface)}
+.pick .nm{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.pick .nm em{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);margin-right:6px}
+.pick[aria-checked=true] .nm em{color:var(--sea)}
+.pick .inf{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.4}
+.opt .mp{flex:none;display:flex;align-items:center;justify-content:center;min-width:56px;padding:0 12px;font-size:14px;font-weight:600;color:var(--sea);text-decoration:none;border-left:1px solid var(--line)}
+.edbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:16px}
+.edbar button,.efm button,.edit-btn{min-height:40px;border-radius:10px;border:0;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset}
+.edbar .on{background:var(--ink);color:var(--bg);box-shadow:none}
+.edbar small{font-size:13px;color:var(--sub)}
+.edit-btn{min-height:36px;margin-top:6px;color:var(--sea)}
+.efm{display:grid;gap:8px;margin-top:6px}
+.efm label{display:grid;gap:3px;font-size:13px;color:var(--sub);font-weight:600}
+.efm input{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.efm .row{display:flex;flex-wrap:wrap;gap:6px}
+.efm .pri{background:var(--sea);color:#fff;box-shadow:none}
+.efm .del{color:var(--meal)}
+.addrow{margin-top:10px;width:100%;min-height:46px;border-radius:14px;border:1px dashed var(--line);background:none;font-size:15px;font-weight:600;color:var(--sea);cursor:pointer}
+.end{margin-top:28px;text-align:center;color:var(--sub);font-size:15px}
+
+.pager{display:flex;gap:8px;margin-top:22px}
+.pager button{flex:1;min-height:52px;border-radius:14px;border:0;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer;font-size:15px;font-weight:600;line-height:1.25;padding:6px 12px}
+.pager button small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.pager #prev{text-align:left}.pager #next{text-align:right}
+.pager button:disabled{opacity:.35;cursor:default}
+@media (min-width:420px){.ev{grid-template-columns:66px 20px 1fr}.tm{font-size:20px}}
+</style>
+<main id="day"></main>
+<style>
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:320px;height:57px;border:0;border-top:3px solid transparent;background:none;font-size:16px;font-weight:600;color:var(--sub);cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--sea);border-top-color:var(--sea);font-weight:800}
+#mapv{max-width:640px;margin:0 auto;padding:12px 16px 24px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mhead h2{margin:0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.mhead button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px;font-weight:600;cursor:pointer}
+.mapbox{position:relative;isolation:isolate}
+#map{height:52vh;min-height:300px;border-radius:16px;background:var(--seabg);overflow:hidden;font:inherit}
+#locate{position:absolute;right:10px;bottom:28px;z-index:1000;min-height:44px;padding:0 14px;border:1px solid #cfd6d5;border-radius:12px;background:#fff;color:#0b5f69;font-size:15px;font-weight:700;cursor:pointer}
+.mmsg{margin:10px 2px 0;font-size:14px;line-height:1.5;color:var(--sub)}
+.mlist{list-style:none;margin:12px 0 0;padding:0 14px;background:var(--surface);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset}
+.mlist li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.mlist li:first-child{border-top:0}
+.mlist .ps{flex:1;display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:11px 0;min-height:56px;cursor:pointer}
+.mlist .ps:disabled{cursor:default}
+.mlist .no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sea);color:var(--surface);font-size:14px;font-weight:700}
+.mlist .no.x{background:var(--gobg);color:var(--sub)}
+.mlist b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.mlist small{display:block;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.mlist a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 4px 0 10px;font-size:15px;font-weight:600;text-decoration:none}
+.pin{display:grid;place-items:center;border-radius:50%;background:#0b5f69;color:#fff;border:2px solid #fff;font:700 13px/1 Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.pin.st{background:#2f5aa8}
+</style>
+<section id="mapv" hidden aria-label="지도">
+ <div class="mhead"><h2 id="mtitle"></h2><button type="button" id="mall"></button></div>
+ <div class="mapbox"><div id="map"></div><button type="button" id="locate">내 위치</button></div>
+ <p class="mmsg" id="mmsg" role="status"></p>
+ <ol class="mlist" id="mlist"></ol>
+</section>
+<div class="tabs" role="group" aria-label="화면 선택"><button type="button" data-tab="day" aria-pressed="true">일정</button><button type="button" data-tab="map" aria-pressed="false">지도</button></div>
+
+<script>
+{
+const DAYS=[{"d":"1/2","w":"토","t":"울산 대왕암 → 기장 아울렛 (신세계·이케아·롯데)","steps":"2만 보","drive":"울산 점심 → 대왕암 · 대왕암 → 신세계 아울렛 약 45분 · → 오시리아 약 25분 (합계 약 1시간 30분, 추정)","hi":{"n":"마티에 오시리아","i":"롯데아울렛 도보 5분 · 체크인 15:00 (짐 보관 가능) · 객실당 1대 무료 주차 (높이 2.3m) · 연말 주말은 마감·고가 (4인 스위트 25만 원 안팎 후기) → 1/2 재고·가격 바로 확인","p":96000,"q":"마티에 오시리아"},"lo":{"n":"뉴시즈 오시리아 레지던스","i":"마티에와 같은 건물(오시리아 스위첸 마티에) · 체크인 16:00 · 객실당 1대 무료, 당일 22시까지 차량 등록 필수 (미등록 시 최대 3만 원) · 10만 원대 후기","p":null,"q":"뉴시즈 오시리아"},"walk":"대왕암공원 송림길·출렁다리·해안 산책로 · 신세계 아울렛 · 숙소 → 이케아 → 롯데 (관광단지 안 보행로)","rows":[["12:00","울산 가족 점심"],["13:15","대왕암공원: 송림길 → 출렁다리 → 대왕암 (약 1시간 15분)","대왕암공원"],["14:30","신세계 아울렛으로 운전 (약 45분)"],["15:15","신세계사이먼 부산 프리미엄 아울렛 (겨울 주말 10:30~21:00)","신세계사이먼 부산 프리미엄 아울렛","1644-4001"],["16:30","찻집 · 블루보틀 (아울렛 사우스 안)","블루보틀 부산 프리미엄 아울렛"],["17:15","오시리아로 운전 (약 25분)"],["17:45","숙소 주차 · 체크인"],["18:00","걸어서 이케아 동부산 구경 (토 10:00~20:00 안내)","이케아 동부산점"],["19:15","걸어서 롯데 쪽으로 · 저녁 롯데아울렛 3층 식당가 한식 (풍원장 등) 또는 길 건너 미식일상 푸드홀 (10:00~22:00)","롯데프리미엄아울렛 동부산점"],["20:00","롯데프리미엄아울렛 쇼핑 (주말 21:00까지, 메종 리빙관은 20:30까지)","롯데프리미엄아울렛 동부산점","1577-0001"],["21:00","걸어서 숙소"]],"note":"토요일이라 세 곳 모두 붐빔 · 신세계는 차로, 이케아·롯데는 숙소에 차 두고 걸어서 · 큰 물건은 배송"},
+{"d":"1/3","w":"일","t":"기장 → 진주","steps":"2만 보","drive":"기장 → 진주 약 150km · 약 1시간 50분 (추정, 남해고속도로)","hi":{"n":"진주 골든튤립호텔 남강","i":"진주성 도보 5분 · 평점 9.3 · 평균 6만 원대 · 주차는 체크인 이후만 (그 전엔 공영주차장) · 침구 낡음·세면도구 없음 후기","p":null,"q":"진주 골든튤립호텔 남강"},"lo":{"n":"진주 엠호텔 (진주성 앞)","i":"비봉로 5-4, 진주성 앞 · 무료 주차 · 체크인 15:00 · 4.3~7.3만 원 · 모텔급 (11시 주차 가능 여부 전화 확인)","p":null,"q":"진주 엠호텔 진주성"},"walk":"중앙시장·논개시장 → 대안동 차없는거리(로데오) → 진주성 성곽길·촉석루 → 진주교 → 남가람별빛길 대숲 (평지) → 밤 진주성·소망진산 유등공원","rows":[["06:50","해동용궁사 일출 (07:32, 숙소에서 차로 5분, 컨디션 좋으면)","해동용궁사"],["08:15","오시리아 해안산책로 30~40분 (차량 통제 데크길, 해 뜬 뒤)","오시리아 해안산책로"],["09:00","숙소 복귀 · 체크아웃"],["09:30","진주로 운전 (약 1시간 40분)"],["11:15","진주성 근처 공영주차장 주차"],["11:30","점심 · 천황식당 (진주비빔밥·석쇠불고기, 10:00~21:00 연중무휴, 주말 웨이팅)","천황식당 진주","055-741-2646"],["12:45","시내 구경 · 중앙시장·논개시장 → 대안동 차없는거리(로데오)","진주중앙시장"],["14:00","진주성 성곽길 (05:00~22:00, 입장료 2,000원)","진주성"],["15:15","진주교 건너 찻집 · 아오라 (망경로 17, 10:30~22:00 연중무휴)","아오라 진주","0507-1314-8712"],["16:15","차 옮기고 체크인"],["16:50","진주성 다시 들어가 촉석루 해 질 녘 (촉석루 내부 18:00까지, 일몰 약 17:27)","촉석루"],["17:50","택시로 저녁 · 하연옥 본점 (진주냉면·맑은곰탕·육전, 라스트오더 20:30)","하연옥 본점","055-746-0525"],["19:15","택시로 남강변 → 진주교 → 남가람별빛길 대숲 조명 → 소망진산 유등공원 (오르막)","남가람별빛길"],["20:45","걸어서 숙소"]],"note":"진주성 입장권은 낮에 사 두기 (밤 무료 여부 미확인) · 김시민호는 겨울 운항 안 할 가능성 큼 · 일요일 중앙시장 일부 점포 휴무 가능"},
+{"d":"1/4","w":"월","t":"진주 → 여수","steps":"2만 보","drive":"진주 → 여수 약 1시간 20분 (약 100km, 추정)","hi":{"n":"호텔 케니 여수 (오션 조식 포함)","i":"이순신광장 도보 약 5분 · 슈페리어 더블 오션 조식 포함 18.5만 원 표시 · 주차타워는 세단만, SUV·RV·전기차는 충무동·서교동 공영주차장 (08:00~20:00, 사전 등록 시 지원) · 11:40 주차 가능 여부 문의","p":185000,"q":"호텔 케니 여수"},"lo":{"n":"호텔 케니 여수 (시티뷰)","i":"같은 호텔 시티뷰 룸온리 · 최저 5.8만 원~ (평균 7.6만) · 광장 근처에 평점·주차 확인된 다른 호텔이 없어 같은 곳으로","p":76000,"q":"호텔 케니 여수"},"walk":"숙소(이순신광장) → 고소동 → 해양공원 → 자산공원 → 오동도 방파제 (768m) → 섬 숲길 2.5km → 해양공원으로 복귀","rows":[["10:00","진주 출발"],["11:40","이순신광장 쪽 숙소에 차 두고 짐 맡기기"],["12:00","걸어서 · 점심 안성식당 (돌산갓 시래기국·반상, 15시 마감)","안성식당 여수 동문로"],["13:15","걸어서 · 찻집 환기 (3층 바다 전망, 영업시간 전화 확인)","환기 여수 이순신광장로 126","010-4813-7621"],["14:15","이순신광장 → 고소동 벽화골목","고소동 벽화마을"],["15:00","해양공원 → 자산공원","자산공원 여수"],["15:45","오동도 방파제 → 섬 숲길 한 바퀴, 일몰 17:31 전 섬 밖으로","오동도"],["17:30","해양공원 따라 걸어서 숙소 쪽으로 (약 30분)"],["18:15","저녁 · 한꾼에88 (돼지갈비구이만 주문, 해물삼합·생선 메뉴 제외, 영업 여부 꼭 전화 확인)","한꾼에88 여수","061-655-2020"],["19:30","밤 산책 · 해양공원 → 낭만포차 거리 → 돌산대교 야경","여수 해양공원"],["20:30","걸어서 숙소"]],"note":"호텔 케니 061-924-5000 · 오동도 등대 월요일 휴무 · 안성식당 재료 소진 시 조기 마감 · 광장댁(27만 원대)은 예산 초과로 제외"},
+{"d":"1/5","w":"화","t":"여수 → 순천","steps":"2만 3천 보","drive":"여수 → 순천 약 30분 (29km)","hi":{"n":"호텔 여기어때 순천국가정원점","i":"국가정원 차량 약 3분 (도보 4분 아님) · 체크인 18:00 · 낮 주차·짐 보관 가능 여부 문의 · 9.5~12.5만 원","p":109000,"q":"호텔 여기어때 순천국가정원점"},"lo":{"n":"순천만에스호텔","i":"팔마2길 61 · 무료 주차 · 체크인 16:00 · 1/5 약 5.8만 원 · 늦으면 주차 자리 부족 후기 · 국가정원까지 도보 거리 확인 필요","p":57567,"q":"순천만에스호텔"},"walk":"국가정원 → 스카이큐브 → 동천 갈대길 1.2km → 순천만습지 데크 → 용산전망대 (왕복 약 5km, 오르막)","rows":[["10:20","여수 출발"],["11:00","점심 · 명품관 순천만 (곰탕·수육, 순천만길 67, 11:00~21:00 연중무휴 · 일정의 나주곰탕명품관과 같은 곳인지 지도 확인)","명품관 순천만","061-751-3700"],["12:00","숙소 주차, 짐 맡기기 (여기어때 국가정원점은 체크인 18:00이라 낮 주차 미리 확인)"],["12:15","국가정원 동문 → 서문 정원역 (1시간 30분)","순천만국가정원"],["13:45","스카이큐브 정원역 → 순천만역 (요금 6천~8천 원, 출처마다 다름)"],["14:05","순천만역 → 동천 갈대길 → 무진교"],["14:30","순천만습지 데크 → 용산전망대 (16:15까지 못 오르면 돌아오기, 겨울 흑두루미)","순천만습지"],["17:00","찻집 · 순천만487카페 (일몰 17:32)","순천만487카페","0507-1487-8854"],["17:40","택시로 바로 나눌터로 이동"],["18:00","저녁 · 나눌터 (쟁반국수·임자탕, 브레이크 15:30~17:00, 목요일 휴무)","나눌터 순천","0507-1428-0679"],["19:00","택시로 숙소"],["19:20","밤 산책 · 숙소 주변 짧게 (동천 밤길 조명·인적 미확인, 한산하면 생략)"]],"note":"습지 겨울 운영시간이 출처마다 달라 (17:00 또는 18:00 마감) 14:30 입장으로 당김 · 흑두루미 탐조 프로그램 예약 여부 확인"},
+{"d":"1/6","w":"수","t":"순천 → 전주","steps":"2만 보","drive":"순천 → 전주 약 1시간 20분 (추정)","hi":{"n":"라한호텔 전주","i":"한옥마을 도보 1~3분 · 평점 9.4 · 디럭스 시티뷰 11.5만 원~ · 투숙객 주차 무료 (체크아웃 날 13시까지) · 체크인 15:00 · 층간소음 후기","p":null,"q":"라한호텔 전주"},"lo":{"n":"체크인문방구 호텔","i":"풍남문3길 28-4 · 한옥마을 도보 2분 · 체크인 16:00 · 3만 원대(차량 이용 시 4만 원대) 블로그 후기뿐 · 방 좁음 · 예약 사이트 평점 확인 후 결정","p":null,"q":"체크인문방구 전주"},"walk":"경기전 → 전동성당 → 한옥마을 골목 → 오목대 → 자만벽화마을 → 전주천·남천교 (오목대·벽화마을은 오르막) · 밤엔 객리단길 시내","rows":[["10:00","순천 출발"],["11:20","숙소 주차, 짐 맡기기 (라한은 11:20 주차 가능 여부 문의, 유료 얼리 체크인 12:30)"],["11:40","점심 · 왱이집 (콩나물국밥, 07:00~21:00 연중무휴)","전주왱이콩나물국밥전문점"],["12:40","시내 구경 · 풍남문 → 남부시장·청년몰 → 전동성당","전주 남부시장"],["13:40","경기전 (09:00~18:00, 정전 단청공사 끝났는지 063-281-2788 확인)","경기전"],["14:30","찻집 · 교동다원 (한옥 전통찻집, 영업시간 063-282-7133 확인)","교동다원 전주","063-282-7133"],["15:40","오목대 → 자만벽화마을 (오르막·계단)","오목대 전주"],["16:40","전주천 → 남천교, 해 질 녘 (일몰 약 17:32)","남천교 전주"],["17:30","체크인 · 휴식"],["18:15","저녁 · 다문 (한옥 한정식 · 정식에 생선구이 포함이라 떡갈비 단품 가능 여부 미리 문의)","다문 전주 은행로","063-288-8607"],["19:30","밤 산책 · 태조로 큰길 → 풍남문 → 객리단길·웨리단길 시내 구경 (한옥마을 안쪽 골목은 밤에 한산)","객리단길 전주"],["21:00","걸어서 숙소 (약 15분)"]],"note":"남부시장 야시장은 금·토만 열려 수요일에는 없음 · 한옥마을 주말 혼잡, 평일이라 비교적 한산 · 다문은 주차 불가라 숙소에 차 두고 걸어서"},
+{"d":"1/7","w":"목","t":"전주 → 공주","steps":"2만 보","drive":"전주 → 공주 약 1시간 10분 (추정)","hi":{"n":"공주 초이한옥호텔","i":"공산성 도보 3분 · 7만 원대~ · 주차 25대 · 체크인 16:00 · 객실 안 화장실 있는 방으로 지정 예약","p":null,"q":"공주 초이한옥호텔"},"lo":{"n":"고마게스트하우스","i":"공산성 도보 3분 · 8만 원 안팎 · 객실 안 화장실 · 주차는 근처 무료 공영주차장","p":80000,"q":"공주 고마게스트하우스"},"walk":"공산성 성곽길 (2.66km, 능선 오르막·계단, 1~1.5시간) → 금강교 → 제민천","rows":[["09:30","전주 출발"],["10:40","공영주차장 주차 (전주에서 약 1시간 10분)"],["10:50","공산성 성곽길 한 바퀴 (2.66km, 약 2시간, 결빙 시 금서루~공북루 강변 구간만)","공산성"],["12:50","점심 · 시장정육점식당 (11:00~15:00, 라스트오더 14:00, 월·화 휴무)","시장정육점식당 공주","041-855-3074"],["13:50","금강교 → 제민천"],["14:20","찻집 · 루치아의 뜰 (12:00~18:30, 화요일 휴무)","루치아의 뜰 공주","041-855-2233"],["15:00","걸어서 무령왕릉과 왕릉원 (도보 20~30분 추정, 오르막 가능, 입장 마감 16:30 · 늦으면 국립공주박물관으로)","무령왕릉과 왕릉원"],["16:40","걸어서 숙소로"],["17:00","체크인"],["18:00","저녁 · 고마나루돌쌈밥 (솥밥·수육·목살, 마지막 주문 19:00)","고마나루돌쌈밥"],["19:15","밤 산책 · 제민천 → 금강철교 야경 (조명 있다는 후기) → 공산성 바라보기"],["20:30","걸어서 숙소"]],"note":"공산성·왕릉원 동절기 09:00~17:00 · 고마나루돌쌈밥 황태구이는 빼고 · 실내 대안: 국립공주박물관"},
+{"d":"1/8","w":"금","t":"공주 → 여주","steps":"1만 3천 보","drive":"공주 → 여주 약 120~130km · 약 1시간 40분 (추정)","hi":{"n":"남한강 썬밸리 호텔","i":"강변유원지길 45 · 출렁다리 바로 옆 · 무료 주차 · 체크인 15:00 · 16만 원대 표시 · 리버뷰 +2만 원 · 건물 노후·습기 후기","p":160000,"q":"남한강 썬밸리 호텔 여주"},"lo":{"n":"여주 에이스 호텔","i":"천송동 · 신륵사 도보 8분 · 모텔급, 대부분 객실 체크인 17:00 (15:00 객실로 예약) · 드라이브인 7만 원대","p":null,"q":"여주 에이스 호텔"},"walk":"금은모래강변공원 → 남한강 출렁다리 (515m 보행교) → 신륵사관광지 → 신륵사 강변길·강월헌 (평지)","rows":[["10:00","공주 출발"],["11:50","점심 · 길조식당 (여주 시내 당전로 5, 아욱우렁탕·고송소고기해장국, 평일 05:30~20:00, 차로)","길조식당 여주","031-882-9220"],["12:50","숙소 주차, 짐 맡기기"],["13:15","신륵사 → 강월헌 → 강변길","신륵사 여주","031-885-2505"],["14:45","찻집 · 소나무카페 (신륵사 앞, 쌍화차·대추차, 영업시간 확인)","소나무카페 여주 신륵로"],["15:45","남한강 출렁다리 건너기 (겨울 10:00~18:00) → 금은모래강변공원","남한강 출렁다리"],["16:30","체크인 · 휴식"],["17:10","해 질 녘 출렁다리 한 번 더 (일몰 약 17:28)","남한강 출렁다리"],["18:15","저녁 · 연양정원 (숙소 옆 카페 식사: 오므라이스·김치볶음밥, 11:00~21:00 연중무휴)","연양정원 여주","0507-1363-1312"],["19:30","밤 산책 · 강변에서 출렁다리 미디어파사드 (19:30~21:00, 축소 운영)","금은모래강변공원"],["20:30","숙소 휴식"]],"note":"출렁다리는 강풍·눈·안개 시 통제, 첫째·셋째 월요일 휴무 · 숙소 근처에서 걸어갈 수 있는 한식집은 없어 저녁은 가볍게"},
+{"d":"1/9","w":"토","t":"여주 → 춘천","steps":"1만 8천 보","drive":"여주 → 춘천 약 110km · 약 1시간 30분 (추정)","hi":{"n":"춘천 에스턴호텔","i":"공지천 200m · 13시 체크인 객실 (8만 원대) 예약 권장 · 지하 주차 객실당 1대 무료 (주말 만차 시 옆 공터) · 수영장·헬스장 공사","p":75000,"q":"춘천 에스턴호텔"},"lo":{"n":"춘천 호텔 코지","i":"명동 닭갈비골목 근처 모텔급 · 3.5~4.6만 원 · 주차 15대 · 체크인 16:00 · 공지천까지 약 2km","p":null,"q":"춘천 호텔 코지"},"walk":"공지천 수변 산책로 → 의암호 · 소양강 스카이워크 → 소양2교","rows":[["09:40","여주 출발"],["11:10","숙소 주차 (체크인 15:00 전 주차 가능 여부 미리 문의)"],["11:20","공지천 → 사이로248 출렁다리 (겨울 09:00~17:00이라 낮에 건너기) → 의암호 산책","공지천 조각공원"],["12:30","택시로 점심 · 춘천명물닭갈비 (삼천동, 11:00~21:40, 화요일 휴무, 토요일이라 11시대 도착)","춘천명물닭갈비 삼천동","033-255-2069"],["13:45","택시로 찻집 · 이디오피아 벳 (공지천, 연중무휴)","이디오피아벳 춘천","033-252-6972"],["14:50","걸어서 숙소 복귀 · 체크인"],["15:20","차로 소양강 스카이워크 (약 3km, 10분)"],["15:35","스카이워크 (겨울 10:00~18:00, 화요일 휴무) → 소양2교, 해 지면 유리 바닥 조명","소양강 스카이워크"],["17:30","저녁 · 메바우명가 (순메밀막국수, 스카이워크에서 약 100m)","메바우명가 춘천"],["18:30","소양강 처녀상 야경 → 차로 숙소, 차 두기","소양강처녀상"],["19:00","택시로 명동거리·육림고개 시내 구경 (약 1시간, 토요일 밤 붐빔)","춘천 명동거리"],["20:10","택시로 숙소"],["20:30","숙소 휴식"]],"note":"화천 산천어축제 개막일 (1/9) · 스카이워크 눈·결빙·강풍 시 폐장 → 국립춘천박물관"},
+{"d":"1/10","w":"일","t":"춘천 → 인제 자작나무숲 → 속초","steps":"1만 9천 보","drive":"춘천 → 원대리 약 1시간 (추정) · 원대리 → 속초 약 1시간 15분","hi":{"n":"더 호텔 속초","i":"청초호 도보 3분 · 속초해변 도보 9분 · 객실당 1대 무료 · 체크인 15:00 · 회원가 9만 원대 · 평점 9.4 · 연박 추천","p":91000,"q":"더 호텔 속초"},"lo":{"n":"체스터톤스 속초","i":"엑스포로 109, 청초호 앞 · 무료 주차 · 체크인 15:00 · 회원가 8.7만 원~ · 엘리베이터 대기·복도 소음 후기","p":65000,"q":"체스터톤스 속초"},"walk":"원대리 자작나무숲: 주차장 → 임도 약 3.2km (완만한 오르막) → 자작나무 군락 → 하산 (3~4시간) · 속초 청초호 호수공원 (평지)","rows":[["07:50","체크아웃 · 춘천 출발"],["08:50","원대리 자작나무숲 주차 (5,000원, 인제사랑상품권으로 환급)","원대리 자작나무숲","033-463-0044"],["09:10","아이젠 착용 · 임도 오르막 (편도 50분~1시간)"],["10:20","자작나무 군락 탐방로 걷기"],["11:30","하산 시작 (입산 마감 14:00)"],["12:30","점심 · 하늘내린 막국수 (들기름·동치미 막국수, 10:00~18:30, 화요일 휴무)","하늘내린 막국수 인제","0507-1383-7610"],["13:40","속초로 운전 (약 1시간 15분)"],["15:00","숙소 주차 · 체크인","더 호텔 속초"],["15:30","청초호 엑스포공원 쪽 절반만 (약 2.5km, 산행한 날이라 줄임)","청초호 호수공원"],["17:30","저녁 · 속초신토불이감자옹심이 (중앙시장, 10:00~19:00, 준비시간 16:00~17:30, 수요일 휴무)","속초신토불이감자옹심이","033-633-9432"],["18:40","밤 산책 · 청초호 호숫가 (LED 공원등) → 엑스포타워 야경","속초 엑스포타워"],["19:40","숙소 휴식"]],"note":"1/9 저녁 인제 대설·한파 특보 확인 → 특보 있으면 춘천에서 속초로 바로 · 13:00까지 임도로 못 돌아오면 군락지 안쪽 생략 · 아이젠 필수 (입구 5,000원)"},
+{"d":"1/11","w":"월","t":"속초 (연박 · 운전 없는 날)","steps":"2만 보","drive":"운전 없음","hi":{"n":"더 호텔 속초","i":"청초호 도보 3분 · 속초해변 도보 9분 · 객실당 1대 무료 · 체크인 15:00 · 회원가 9만 원대 · 평점 9.4 · 연박 추천","p":91000,"q":"더 호텔 속초"},"lo":{"n":"체스터톤스 속초","i":"엑스포로 109, 청초호 앞 · 무료 주차 · 체크인 15:00 · 회원가 8.7만 원~ · 엘리베이터 대기·복도 소음 후기","p":65000,"q":"체스터톤스 속초"},"walk":"엑스포공원 → 동명항 → 영금정 → 속초등대전망대 → 영랑호수윗길 (부교) → 청초호 → 속초해변","rows":[["10:30","숙소에서 천천히 출발 · 빨래"],["11:30","점심 · 청초수물회 (일반 물회, 해삼·멍게 빼 달라고 요청)","청초수물회 속초본점","0507-1425-5051"],["12:40","걸어서 동명항 → 영금정 해돋이정자","영금정"],["13:40","속초등대전망대 (계단)","속초등대전망대"],["14:20","영랑호 남쪽 둘레길 일부 (영랑호수윗길 부교는 철거 결정, 통행 여부 속초시에 확인)","영랑호"],["15:30","찻집 · 칠성조선소 (청초호변, 11:00~20:00)","칠성조선소 속초","0507-1373-2309"],["16:30","속초해변 산책 (일몰 약 17:25)","속초해수욕장"],["17:45","저녁 · 진미동치미메밀막국수 (동치미막국수·수육, 라스트오더 18:20, 수요일 휴무)","진미동치미메밀막국수 속초","033-638-5955"],["18:45","중앙시장 구경 → 갯배 → 아바이마을 → 엑스포 쪽으로 걸어서 숙소 (시장 먹거리골목 20시쯤 마감)","속초관광수산시장"],["20:15","숙소 휴식"]],"note":"쉬는 날이라 걸음은 컨디션에 맞게 · 영금정·등대는 바다에 바로 노출돼 강풍특보 시 짧게"},
+{"d":"1/12","w":"화","t":"속초 → 강릉","steps":"1만 6천 보","drive":"속초 → 강릉 약 70km · 약 1시간 (동해고속도로)","hi":{"n":"세인트존스 오션뷰","i":"강문해변 앞 · 체크인 전 주차 가능, 숙박 내내 1대 무료 · 평일 체크인 16:00 · 오션뷰 체감 차이 작다는 후기","p":160900,"q":"세인트존스 호텔 강릉"},"lo":{"n":"세인트존스 노오션뷰","i":"강문해변 앞 · 1월 평일 약 7.8만 원 · 방음 약하다는 후기","p":113800,"q":"세인트존스 호텔 강릉"},"walk":"초당 → 허균·허난설헌 기념공원 → 경포호 둘레길 (약 4.3km) → 경포해변 → 강문 송림길 (평지)","rows":[["10:00","속초 출발"],["11:00","숙소 주차 (체크인 전 주차 가능, 12시 대기 번호는 카톡 알림)","세인트존스 호텔 강릉"],["11:45","걸어서 점심 · 초당할머니순두부 (화요일 08:00~15:00, 도보 약 15분)","초당할머니순두부"],["12:50","초당 → 기념공원 → 경포호 한 바퀴 (약 4.3km)","경포호"],["14:30","경포해변 → 강문 솔밭길"],["15:00","찻집 · 롱블랙 (강문, 커피·베이커리, 07:00~21:00 연중무휴)","롱블랙 강릉 창해로","0507-1319-6550"],["16:00","체크인"],["16:30","택시로 강릉 시내 (약 15분) · 중앙시장 구경","강릉중앙시장"],["17:30","월화거리 걷기 (월화교 조명 · 야시장은 금·토, 5~10월만)","강릉 월화거리"],["18:15","저녁 · 금학칼국수 (장칼국수·콩나물밥, 중앙시장 근처, 영업시간 전화 확인)","금학칼국수 강릉","033-646-0175"],["19:15","택시로 숙소"],["19:35","강문해변 앞 짧게"],["20:00","숙소 휴식"]],"note":"온정당은 화요일 휴무 · 실내 대안: 오죽헌·시립박물관"},
+{"d":"1/13","w":"수","t":"강릉 → 울진 죽변","steps":"1만 5천 보","drive":"강릉 → 죽변 약 100km · 약 1시간 30분 (동해고속도로 → 삼척 → 7번 국도)","hi":{"n":"호텔 파인 프리미엄 오션뷰","i":"모텔 분류 · 죽변등대 약 750m · 체크인 16:00 / 체크아웃 12:00 · 주차장 좁음 (다음 날 일찍 출차한다고 미리 말하기) · 18만 원 (오션뷰, 평일 재확인)","p":180000,"q":"호텔 파인 죽변"},"lo":{"n":"호텔 파인 디럭스","i":"같은 건물 디럭스 · 12만 원","p":120000,"q":"호텔 파인 죽변"},"walk":"폭풍속으로 세트장 → 용의꿈길 (대나무숲 오솔길·데크) → 죽변등대 · 하트해변 조망","rows":[["10:15","체크아웃 · 차로 서지초가뜰 (약 15분)"],["10:30","찻집 · 서지초가뜰 (영업시간 전화 확인)","서지초가뜰","033-646-4430"],["11:30","죽변으로 운전 (약 1시간 30분)"],["13:00","숙소 또는 죽변항 공영주차장 주차 · 점심 방파제7호 횟집 (일반 물회로 주문, 스페셜 물회밥에는 해삼·멍게 포함)","방파제회센터 7호 죽변","0507-1425-6696"],["14:00","걸어서 세트장 (약 15분) → 용의꿈길 → 죽변등대 · 하트해변","죽변 용의꿈길"],["16:00","체크인"],["17:00","저녁 · 진해식당 (차돌박이 단품, 걸어서)","진해식당 죽변"],["18:30","죽변항 둘레 짧게 산책 후 휴식 (작은 항구라 밤길 조명 미확인)","죽변항"]],"note":"해안스카이레일 운행 중단 · 진해식당 차돌삼합은 관자 포함이라 차돌박이 단품 · 방파제7호 첫째·셋째 월요일 휴무 (수요일 영업) · 서지초가뜰·방파제7호·진해식당 영업시간 전화 확인 (진해식당은 죽변항 지점인지 확인) · 용의꿈길은 해 지기 전에 끝내기"},
+{"d":"1/14","w":"목","t":"죽변 → 영덕 → 포항 도착","steps":"6천 보","drive":"죽변 → 영해 약 1시간 · 영해 → 남정 약 30분 · 남정 → 포항 약 25분 (합계 약 1시간 55분, 추정)","hi":null,"lo":null,"walk":"죽변항·죽변등대 아침 산책 (짧게)","rows":[["09:00","죽변항 → 죽변등대 아침 산책 (약 30분)","죽변등대"],["10:00","체크아웃 · 영덕 영해로 운전 (약 1시간)"],["11:00","찻집 · 예주고을 한식약 (영해, 꽃차·대추차·쌍화차, 11:00~21:00 연중무휴)","예주고을 한식약 영덕","054-733-2234"],["12:00","영덕 남정면으로 (약 30분)"],["12:30","점심 · 동해안횟집펜션 (물회, 10:00~21:00 연중무휴 · 물회 단품·해삼멍게 빼기 확인)","동해안횟집펜션 영덕","0507-1323-3952"],["13:40","포항으로 (약 25분, 포항~영덕 고속도로)"],["14:10","포항 도착"]],"note":"후포 등기산 스카이워크는 운전 시간 기준(최대 2시간) 때문에 제외 · 찻집을 빼면 운전 약 1시간 45분"}
+];
+
+const KEY="trip2027jan";
+let S={sel:{},rows:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==="object")S={...S,...x,sel:{...(x.sel||{})},rows:{...(x.rows||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const map=q=>"https://map.naver.com/p/search/"+encodeURIComponent(q);
+const selOf=i=>((DB&&SH[i]&&SH[i].sel)||S.sel[i])==="hi"?"hi":"lo";
+const ICON_MAP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8Z"/><circle cx="8" cy="6.5" r="1.6"/></svg>';
+const ICON_TEL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.2 1.8h2.4l1.2 3-1.6 1a8 8 0 0 0 5 5l1-1.6 3 1.2v2.4c0 .7-.6 1.3-1.3 1.3A12.2 12.2 0 0 1 1.9 3.1c0-.7.6-1.3 1.3-1.3Z"/></svg>';
+let cur=0,editMode=false,editing=-1,mapOn=false;
+let DB=null,SH={},shStatus="local";
+const shRows=i=>DB?(SH[i]&&Array.isArray(SH[i].rows)?SH[i].rows:null):(Array.isArray(S.rows[i])?S.rows[i]:null);
+const rowsOf=i=>shRows(i)||DAYS[i].rows;
+function persist(i,patch){
+  if(DB){
+    const next={...(SH[i]||{})};
+    for(const k in patch){if(patch[k]==null)delete next[k];else next[k]=patch[k]}
+    SH[i]=next;
+    const ref=DB.doc("days/d"+i);
+    const out={...next};if(out.rows)out.rows=out.rows.map(r=>({t:r[0]||"",x:r[1]||"",q:r[2]||"",p:r[3]||""}));
+    const p=Object.keys(out).length?ref.set(out):ref.delete();
+    p.then(()=>{shStatus="shared"},()=>{shStatus="denied";render()});
+  }else{
+    if("rows" in patch){if(patch.rows==null)delete S.rows[i];else S.rows[i]=patch.rows}
+    if("sel" in patch)S.sel[i]=patch.sel;
+    save();
+  }
+}
+
+/* 일정 내용에서 종류 라벨을 추정 (데이터는 그대로 두고 화면 표시만) */
+function kindOf(text){
+  const m=text.match(/아침|점심|저녁/);
+  if(m)return{k:"meal",l:m[0]};
+  if(/찻집|카페/.test(text))return{k:"tea",l:"찻집"};
+  if(/출발|운전|이동|드라이브|탑승|도착|→\s*숙소$/.test(text))return{k:"go",l:"이동"};
+  if(/체크인|체크아웃|숙소|휴식|짐/.test(text))return{k:"stay",l:"숙소"};
+  return{k:"see",l:"관광"};
+}
+/* "점심 · 가게 (메뉴)" → 라벨과 중복되는 머리말을 떼고 괄호 부분은 흐리게 */
+function textHtml(text,label){
+  let t=text;
+  const pre=t.match(/^(아침|점심|저녁|찻집)\s*·\s*/);
+  if(pre&&pre[1]===label)t=t.slice(pre[0].length);
+  return esc(t).replace(/\(([^)]*)\)/g,'<span class="par">($1)</span>');
+}
+const toMin=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s);return m?+m[1]*60+ +m[2]:null};
+/* 여행 당일이면 지금 시각에 해당하는 일정 표시 */
+function nowIndex(d){
+  const n=new Date();const [mo,da]=d.d.split("/").map(Number);
+  if(n.getFullYear()!==2027||n.getMonth()+1!==mo||n.getDate()!==da)return -1;
+  const t=n.getHours()*60+n.getMinutes();let idx=-1;
+  rowsOf(cur).forEach((r,i)=>{const m=toMin(r[0]);if(m!=null&&m<=t)idx=i});
+  return idx;
+}
+
+const chips=document.getElementById("chips");
+const CITY=["기장","진주","여수","순천","전주","공주","여주","춘천","속초","속초","강릉","죽변","포항"];
+chips.innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}일째 ${d.d} ${d.w}요일 ${CITY[i]||""}">D${i+1}<b>${CITY[i]||""}</b><small>${d.d} ${d.w}</small></button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){allView=false;go(+b.dataset.i)}});
+
+function rowHtml(r,i,now){
+  const [time,text,q,tel]=r;const k=kindOf(text);
+  const acts=(q||tel)?`<div class="acts">${q?`<a href="${map(q)}" target="_blank" rel="noopener">${ICON_MAP}지도</a>`:""}${tel?`<a href="tel:${esc(tel.replace(/[^0-9+]/g,""))}">${ICON_TEL}${esc(tel)}</a>`:""}</div>`:"";
+  const body=editing===i?formHtml(r):`<div class="tx">${textHtml(text,k.l)}</div>${acts}${editMode?`<button type="button" class="edit-btn" data-edit="${i}">수정</button>`:""}`;
+  return `<li class="ev k-${k.k}${i===now?" now":""}"${i===now?' aria-current="time"':""}>
+   <div class="tm">${esc(time)}<span class="kind">${k.l}</span>${i===now?'<span class="nowtag">지금</span>':""}</div><div class="rail"><span class="dot"></span></div>
+   <div class="bd">${body}</div></li>`;
+}
+function formHtml(r){
+  const [t,x,q,tel]=r;
+  return `<form class="efm" id="efm">
+   <label>시간<input name="t" value="${esc(t||"")}" placeholder="12:00" inputmode="numeric"></label>
+   <label>내용 (예: 점심 · 가게 이름 (메뉴))<input name="x" value="${esc(x||"")}"></label>
+   <label>지도 검색어<input name="q" value="${esc(q||"")}" placeholder="가게 이름 지역"></label>
+   <label>전화<input name="tel" value="${esc(tel||"")}" inputmode="tel"></label>
+   <div class="row"><button type="submit" class="pri">저장</button><button type="button" data-cancel>취소</button><button type="button" class="del" data-del>이 일정 삭제</button></div></form>`;
+}
+function setRows(arr){
+  arr=arr.slice().sort((a,b)=>(toMin(a[0])??9999)-(toMin(b[0])??9999));
+  persist(cur,{rows:arr});
+}
+function optHtml(k,h){
+  const on=selOf(cur)===k;
+  return `<div class="opt"><button type="button" class="pick" role="radio" aria-checked="${on}" data-k="${k}"><span class="radio"></span><span><span class="nm"><em>${k==="hi"?"고급":"가성비"}</em>${esc(h.n)}</span><span class="inf">${esc(h.i)}</span></span></button><a class="mp" href="${map(h.q)}" target="_blank" rel="noopener" aria-label="${esc(h.n)} 지도">지도</a></div>`;
+}
+
+function centerChip(){const b=chips.children[cur];if(b)chips.scrollLeft=b.offsetLeft-(chips.clientWidth-b.offsetWidth)/2}
+addEventListener("resize",centerChip);
+function render(){
+  if(mapOn)drawMap();
+  const d=DAYS[cur];
+  [...chips.children].forEach((b,i)=>b.setAttribute("aria-current",i===cur));
+  centerChip();
+  const now=nowIndex(d);
+  const p=DAYS[cur-1],n=DAYS[cur+1];
+  document.getElementById("day").innerHTML=`
+   <div class="eyebrow">D${cur+1} · ${d.d} ${d.w}요일</div>
+   <h2 class="dh">${esc(d.t)}</h2>
+   <div class="facts"><span>운전 <b>${esc(d.drive)}</b></span><span>걸음 <b>약 ${esc(d.steps)}</b></span></div>
+   <div class="walk"><span class="lb">산책로</span><p>${esc(d.walk)}</p></div>
+   <div class="edbar"><button type="button" id="edtg" class="${editMode?"on":""}" aria-pressed="${editMode}">${editMode?"편집 끝내기":"식사·찻집 바꾸기"}</button><small>${shStatus==="denied"?"저장 권한이 없어 반영되지 않음":DB?"함께 보는 일정 · 바꾸면 둘 다 보임":"연결 전 · 이 기기에만 저장"}</small>${shRows(cur)?`<button type="button" id="edreset">원래대로</button>`:""}</div>
+   <ol class="tl" aria-label="시간표">${rowsOf(cur).map((r,i)=>rowHtml(r,i,now)).join("")}</ol>
+   ${editMode?'<button type="button" class="addrow" id="addrow">+ 일정 추가</button>':""}
+   ${d.note?`<div class="note"><span class="lb">참고</span><p>${esc(d.note)}</p></div>`:""}
+   ${d.hi&&d.lo?`<section class="stay"><h3>오늘 밤 숙소</h3><div class="opts" role="radiogroup" aria-label="오늘 밤 숙소 선택">${optHtml("hi",d.hi)}${optHtml("lo",d.lo)}</div></section>`:`<p class="end">여행 마지막 날 · 숙박 없음</p>`}
+   <div class="pager"><button type="button" id="prev" ${p?"":"disabled"}><small>이전 날</small>${p?esc(p.d+" "+p.t):"없음"}</button><button type="button" id="next" ${n?"":"disabled"}><small>다음 날</small>${n?esc(n.d+" "+n.t):"없음"}</button></div>`;
+}
+
+document.getElementById("day").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="edtg"){editMode=!editMode;editing=-1;return render()}
+  if(b.id==="edreset"){if(confirm("이 날 일정을 원래대로 되돌릴까요?")){persist(cur,{rows:null});editing=-1;render()}return}
+  if(b.dataset.edit!=null){editing=+b.dataset.edit;render();const f=document.querySelector("#efm input[name=x]");if(f)f.focus();return}
+  if(b.hasAttribute("data-cancel")){const a=rowsOf(cur);if(a[editing]&&!a[editing][1]){const c=a.slice();c.splice(editing,1);setRows(c)}editing=-1;return render()}
+  if(b.hasAttribute("data-del")){const a=rowsOf(cur).slice();a.splice(editing,1);setRows(a);editing=-1;return render()}
+  if(b.id==="addrow"){const a=rowsOf(cur).slice();a.push(["","","",""]);persist(cur,{rows:a});editing=a.length-1;render();const f=document.querySelector("#efm input[name=t]");if(f)f.focus();return}
+  if(b.id==="prev")return go(cur-1);
+  if(b.id==="next")return go(cur+1);
+  if(b.classList.contains("pick")){S.sel[cur]=b.dataset.k;save();persist(cur,{sel:b.dataset.k});render();
+    const nb=document.querySelector(`.pick[data-k="${b.dataset.k}"]`);if(nb)nb.focus({preventScroll:true})}
+});
+
+document.getElementById("day").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const r=[f.get("t").trim(),f.get("x").trim(),f.get("q").trim(),f.get("tel").trim()];
+  while(r.length>2&&!r[r.length-1])r.pop();
+  const a=rowsOf(cur).slice();
+  if(!r[1]){a.splice(editing,1)}else a[editing]=r;
+  setRows(a);editing=-1;render();
+});
+function go(i){editing=-1;if(i<0||i>=DAYS.length)return;cur=i;if(location.hash!=="#d"+(i+1))history.replaceState(null,"","#d"+(i+1));render();scrollTo({top:0})}
+function fromHash(){const m=location.hash.match(/^#d(\d+)$/);const i=m?+m[1]-1:0;cur=i>=0&&i<DAYS.length?i:0;render()}
+addEventListener("hashchange",fromHash);
+
+/* ── 지도 탭 ── PLACE: 지도 검색어 → 대략 좌표, ROUTE: 날짜별 자동차 경로(OSRM으로 미리 뽑은 도로 선) */
+const PLACE={"대왕암공원":[35.4924,129.4402],"롯데프리미엄아울렛 동부산점":[35.1923,129.2126],"마티에 오시리아":[35.1889,129.2143],"해동용궁사":[35.1884,129.223],"천황식당 진주":[35.1961,128.0845],"진주중앙시장":[35.1947,128.0852],"진주성":[35.1888,128.0776],"촉석루":[35.1894,128.0818],"진주 골든튤립호텔 남강":[35.1916,128.0866],"안성식당 여수 동문로":[34.7419,127.7402],"환기 여수 이순신광장로 126":[34.7385,127.738],"자산공원 여수":[34.7395,127.75],"오동도":[34.745,127.7671],"순천만국가정원":[34.9266,127.5101],"순천만습지":[34.8867,127.5077],"나눌터 순천":[34.9326,127.5141],"경기전":[35.8157,127.1498],"오목대 전주":[35.814,127.1542],"남천교 전주":[35.8107,127.1532],"라한호텔 전주":[35.8171,127.154],"공산성":[36.4627,127.1272],"신륵사 여주":[37.2976,127.6616],"남한강 출렁다리":[37.2951,127.6556],"금은모래강변공원":[37.2898,127.6731],"공지천 조각공원":[37.8726,127.7135],"춘천명물닭갈비 삼천동":[37.8696,127.707],"춘천 호텔 코지":[37.8815,127.7259],"청초호 호수공원":[38.1951,128.5824],"영금정":[38.2118,128.6015],"영랑호":[38.2174,128.5805],"속초해수욕장":[38.1881,128.6057],"속초관광수산시장":[38.2048,128.5898],"초당할머니순두부":[37.7905,128.9155],"경포호":[37.7972,128.9028],"죽변등대":[37.0582,129.4295],"신세계사이먼 부산 프리미엄 아울렛":[35.3237,129.243],"블루보틀 부산 프리미엄 아울렛":[35.3237,129.243],"이케아 동부산점":[35.1901,129.2103],"뉴시즈 오시리아":[35.1889,129.2143],"오시리아 해안산책로":[35.1935,129.2265],"아오라 진주":[35.1868,128.0843],"하연옥 본점":[35.1939,128.0607],"남가람별빛길":[35.187,128.082],"진주 엠호텔 진주성":[35.1925,128.079],"고소동 벽화마을":[34.7395,127.742],"한꾼에88 여수":[34.7385,127.74],"여수 해양공원":[34.7375,127.7445],"호텔 케니 여수":[34.74,127.734],"명품관 순천만":[34.9215,127.505],"순천만487카페":[34.8905,127.509],"호텔 여기어때 순천국가정원점":[34.933,127.513],"순천만에스호텔":[34.9333,127.5152],"전주왱이콩나물국밥전문점":[35.8185,127.15],"전주 남부시장":[35.812,127.1465],"교동다원 전주":[35.8145,127.153],"다문 전주 은행로":[35.8155,127.1524],"객리단길 전주":[35.8185,127.141],"체크인문방구 전주":[35.8133,127.1483],"시장정육점식당 공주":[36.4635,127.1235],"루치아의 뜰 공주":[36.4555,127.1235],"무령왕릉과 왕릉원":[36.4621,127.1139],"고마나루돌쌈밥":[36.4635,127.1228],"공주 초이한옥호텔":[36.4628,127.1225],"공주 고마게스트하우스":[36.4625,127.123],"소나무카페 여주 신륵로":[37.3005,127.655],"연양정원 여주":[37.2925,127.66],"남한강 썬밸리 호텔 여주":[37.2931,127.6607],"여주 에이스 호텔":[37.301,127.656],"이디오피아벳 춘천":[37.8745,127.7135],"소양강 스카이워크":[37.8925,127.7215],"메바우명가 춘천":[37.8925,127.723],"소양강처녀상":[37.8935,127.7235],"춘천 명동거리":[37.8785,127.7265],"춘천 에스턴호텔":[37.872,127.716],"원대리 자작나무숲":[38.0005,128.2332],"더 호텔 속초":[38.1915,128.5975],"속초신토불이감자옹심이":[38.2048,128.5898],"속초 엑스포타워":[38.1918,128.587],"체스터톤스 속초":[38.192,128.5905],"청초수물회 속초본점":[38.1905,128.593],"속초등대전망대":[38.2136,128.6003],"칠성조선소 속초":[38.2005,128.586],"세인트존스 호텔 강릉":[37.7915,128.9215],"롱블랙 강릉 창해로":[37.7945,128.919],"강릉중앙시장":[37.7542,128.8985],"강릉 월화거리":[37.7535,128.9],"금학칼국수 강릉":[37.7535,128.8975],"서지초가뜰":[37.787,128.875],"방파제회센터 7호 죽변":[37.056,129.425],"죽변 용의꿈길":[37.0595,129.429],"진해식당 죽변":[37.057,129.422],"죽변항":[37.056,129.423],"호텔 파인 죽변":[37.0565,129.4215],"예주고을 한식약 영덕":[36.5375,129.407],"동해안횟집펜션 영덕":[36.28,129.376]};
+const ROUTE=["sa|wEsagtWqd@exChMyrBsi@gU`Um_Ah}EqcGja@uzBffAdQjKi}@kKh}@gfAeQay@rhDjZ|oCwbAl~Ef~@dn@xdA|gFzv@bd@zbBoGb|HtkAt`BhsBxuAhn@d{Ckb@pwGzpBea@_YPvdA`nC~s@pfCa@`{E~~CdwCmi@xpCtn@vo@ukAx`@qC","kvwuEidtsWfe@xe@sIvj@xm@zgBo^brAbv@n`AhCprBvu@fx@u~C~kBub@htD{~@bw@s_@vzAs{Ahp\\f\\h{H{Zl~Er[bjB_Ht~AslAllD}yD|dAq|Af`DkAjmDvr@~lFecBpeJ_]noI|q@`{CnMrsDny@zrBj@nqD}}A~sGye@j|FdAfzCxgAvfBbIfuBzw@~dCpoA|l@hcFh`@vvBdmCra@~jBvtAxiAp{@dfJks@j{A{B~xGw|@rxA","qjxuEe}wlWpw@xdHt_FweFxy@o}B`sBhW|mAfzBf_Afk@n{BbnGjIp`Cp~Ap~Cvd@diC|BveFfaAbiAjLffCxxBv`FpaB~oAzErzBbpAhzAtKpvCtr@jaBuHjgAhi@jVllAq\\tm@fdChdCjcD~bGeP~rBwuAtsBsIpM_{Bpf@qv@fbBf_BbtBvi@`gCbhBde@p`BzgArHzjBonEpvAcFhG}r@","s~_sEelsjWm@`[y}An]_[f|AubA`iBurAyAlO`m@sNxmCck@h_Ag{@f_@at@fjCasDpmDy{Bxy@avAl|B_w@ru@_qAll@_p@xu@aXn`B|o@pyDoFtfBaiD_n@lHga@`r@yYsOc_@aQ_BuWeBg[|]oTmuA","c|etE{hhiWylAgn@gKwsDc_DmBchInoG{lEhy@sbHpuE{qDtH_bEloBwhDci@ihFzkA_ya@d`Y}hJgwBkaK||BemDihBwxJokAsgChhDgdDfn@msHn`JuvNf{Hio@vhDc|AfjA","qoryEuuagWqrByToqAt^ap@w\\}`An_AkgAaw@ksAoIep@hg@g~CpdH}`BpdA_cHceCuyA~J{rAbv@maHiV_tBnW}fC~kCauIp`DqzDvVihE}CwiFcwAybDtPqnGey@}qCd\\ksMexAl\\e}@u|@b^wo@iz@ocAaVasAukC","ssp}Eks{fWxh@ckAqmDwhDwZcuGm~@m~Ad@o_FnhAs~CcnGq`GyfAudGwjGojC{|Cw}Es_Exf@axIwv@}rPszNcnBzKucAnzAymEtA{`ClaBkwRds@yvIkdBkzFj`AalElcDerSjMkxDr_BwpAynIxsAenUgwBg`JcfF`xBoZobD","qxrbFqudjWn]|Jjl@_w@oJyyDl`AygCuGm}Dgc@kw@pJuvAokBs{A}sBcpDoPij@~e@gWaeEydFov@ilCotAurBkdAvz@{sDrB_x@ky@y~@cuCovCaQmvBktA{hCof@yrD}_FwmA`r@{yDeHm_Azh@wsC~FgpA|s@kgBlyCs{DfvDgl@znDojA~aA}[b`B}_DfhAyq@deBsK~hBwnAdiByyEeLywBhdD{cCmPs`A`Yk~@qpAijAqTs_AncD}qChrDoOjrA","qzcfFanojWsoDgpJ_oA~YmbDywAyuB|p@a}KugEo]{x@TetDke@weAxCwlBv|@yyAcrA}zHstAei@ie@gsD{k@wgAytBke@k`AwqCijDemBa|CyiJkUoqBvd@{{@pIgvBbo@o_B|yAyx@eIgv@|_Bgx@uJc`B`bAzhB|j@fJddBimAzf@pRn\\_{@nuBrD~TmqA`eAeSpFgl@xsBcsBny@nf@kq@gk@}{BzwBqFfl@i}@vIw\\zzAouBsDw\\|z@sf@oRaY`m@gvAz`@}nAuqBs~Be~A}rA}hDNisAeiDsl@m~AkuCedBiiJutBwwBoc@kcCvl@k}Mzt@}yDfXiyFmJq~EzzAqzAgK{cB","","shbhFor{oW|rE{jAeNrbCnX`eArRct@dpDjh@`iEcK|hBiw@jpAesBhYcvBboCq{Fdf@_fCrhBcaCbxEoqBlpAmnBfuC_qAzgAs~BbmA_z@reJixChwCzCcQe_E`uEipBrs@lEnfBqxCi]qaBkiAowA~Rgc@","ybteFy|zqWtsAh~Eex@faAhiDjObnBwgB|eDcuRlfCoSj~AslCjbGiPzhComBWgsCfiDy`EbnCkp@n}Lry@byBue@xqKwuQljB{fAnQq`B`dJatDptD_vGb~CckAzuBojD~hDox@xvHtuAznDquDxlIw[ncDkaBnaAmdDfgBgMaiAu~A","q{daF}n|tWhgAh_BdkIii@t|JxoEbkCmn@t}D_fE~oUwjGvoE``@jtA~nA~}ET`kGneDboIv_BfgGbWp]o_AheKeHlqNjoFbtHseAnzKvb@f~Rl_FvjGqt@duAjdBtkGwaAjwEw{C"];
+const CITYPT=["마티에 오시리아","진주 골든튤립호텔 남강","호텔 케니 여수","순천만에스호텔","라한호텔 전주","공주 초이한옥호텔","남한강 썬밸리 호텔 여주","춘천 에스턴호텔","더 호텔 속초",null,"세인트존스 호텔 강릉","호텔 파인 죽변",[36.0433,129.368]];
+const $=id=>document.getElementById(id);
+let L=null,map0=null,layer=null,meDot=null,meRing=null,me=null,watchId=null,allView=false,follow=false,drawn="",locMsg="",tileMsg="";
+function decode(s){const o=[];let i=0,a=0,b=0;const n=()=>{let r=0,k=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<k;k+=5}while(c>=32);return r&1?~(r>>1):r>>1};while(i<s.length){a+=n();b+=n();o.push([a/1e5,b/1e5])}return o}
+function loadLeaflet(){
+  if(window.L)return Promise.resolve(window.L);
+  const base="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+  return new Promise((ok,no)=>{
+    const c=document.createElement("link");c.rel="stylesheet";c.href=base+"leaflet.min.css";
+    const s=document.createElement("script");s.src=base+"leaflet.min.js";
+    let left=2;const done=()=>{if(!--left)ok(window.L)};
+    const bad=()=>{c.remove();s.remove();no(new Error("leaflet"))};
+    c.onload=s.onload=done;c.onerror=s.onerror=bad;document.head.append(c,s);
+  });
+}
+/* 그날 갈 곳: 시간표 순서대로, 같은 곳은 한 번만, 숙소는 고른 쪽을 맨 끝에 */
+function stopsOf(i){
+  const out=[],seen=new Set(),d=DAYS[i],k=d[selOf(i)];
+  rowsOf(i).forEach(r=>{const q=r[2];if(!q||seen.has(q)||(k&&q===k.q))return;seen.add(q);out.push({t:r[0],q,n:q,p:PLACE[q]})});
+  if(k)out.push({t:"숙소",q:k.q,n:k.n,p:PLACE[k.q],st:true});
+  let no=0;out.forEach(s=>{if(s.p)s.no=++no});
+  return out;
+}
+const distKm=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371};
+const distText=p=>{if(!me)return"";const k=distKm(me,p);return " · 직선 약 "+(k<1?Math.max(50,Math.round(k*20)*50)+"m":k<10?k.toFixed(1)+"km":Math.round(k)+"km")};
+const pin=(txt,size,cls)=>L.divIcon({className:"pin "+(cls||""),html:esc(txt),iconSize:[size,size]});
+function listMap(){
+  $("mlist").hidden=allView;
+  if(!allView)$("mlist").innerHTML=stopsOf(cur).map((s,i)=>`<li><button type="button" class="ps" data-s="${i}" ${s.p?"":"disabled"}><span class="no${s.p?"":" x"}">${s.no||"–"}</span><span><b>${esc(s.n)}</b><small>${esc(s.t)}${s.p?distText(s.p):" · 지도에 표시 안 됨"}</small></span></button><a href="${map(s.q)}" target="_blank" rel="noopener" aria-label="${esc(s.n)} 네이버지도에서 길찾기">길찾기</a></li>`).join("");
+}
+function msg(){$("mmsg").textContent=[tileMsg,locMsg,allView?"":"핀은 대략적인 위치입니다. 정확한 길은 [길찾기]로 보세요."].filter(Boolean).join(" ")}
+function drawMap(){
+  $("mtitle").textContent=allView?"전체 여정":`${DAYS[cur].d} ${DAYS[cur].w} · ${CITY[cur]}`;
+  $("mall").textContent=allView?"하루만 보기":"전체 여정 보기";
+  listMap();msg();
+  if(!map0)return;
+  const stops=stopsOf(cur),key=allView?"all":cur+JSON.stringify(stops);
+  if(key===drawn)return;drawn=key;follow=false;
+  layer.clearLayers();const pts=[];
+  const road=i=>{if(!ROUTE[i])return;const l=decode(ROUTE[i]);L.polyline(l,{color:"#fff",weight:8,opacity:.9}).addTo(layer);L.polyline(l,{color:"#d1481c",weight:4}).addTo(layer);pts.push(...l)};
+  if(allView){
+    DAYS.forEach((_,i)=>road(i));
+    CITYPT.forEach((c,i)=>{if(!c)return;const p=typeof c==="string"?PLACE[c]:c;L.marker(p,{icon:pin(i+1,28),title:CITY[i],keyboard:false}).addTo(layer).on("click",()=>{allView=false;go(i)})});
+  }else{
+    road(cur);
+    const on=stops.filter(s=>s.p);
+    for(let i=1;i<on.length;i++)if(distKm(on[i-1].p,on[i].p)<6)L.polyline([on[i-1].p,on[i].p],{color:"#0b5f69",weight:3,dashArray:"2 7"}).addTo(layer);
+    /* 거의 같은 자리의 핀은 조금 벌려서 번호가 다 보이게 */
+    const used=[];
+    on.forEach(s=>{let p=s.p,n=0;while(n<8&&used.some(u=>distKm(u,p)<.06)){n++;p=[s.p[0]+.0007*Math.sin(n*2.4),s.p[1]+.0009*Math.cos(n*2.4)]}used.push(p);s.at=p;
+      L.marker(p,{icon:pin(s.no,28,s.st?"st":""),title:s.n}).bindPopup(`<b>${esc(s.n)}</b><br>${esc(s.t)} · <a href="${map(s.q)}" target="_blank" rel="noopener">길찾기</a>`).addTo(layer);pts.push(p)});
+  }
+  if(pts.length)map0.fitBounds(pts,{padding:[26,26],maxZoom:15,animate:false});
+}
+function showMe(){
+  if(!map0||!me)return;
+  if(!meDot){meRing=L.circle(me,{radius:me[2],color:"#1a73e8",weight:1,fillOpacity:.12,interactive:false}).addTo(map0);
+    meDot=L.circleMarker(me,{radius:8,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).bindTooltip("내 위치").addTo(map0)}
+  meDot.setLatLng([me[0],me[1]]);meRing.setLatLng([me[0],me[1]]).setRadius(me[2]);
+  if(follow){follow=false;map0.setView([me[0],me[1]],15)}
+}
+function stopWatch(){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}}
+function startWatch(){
+  if(watchId!=null)return;
+  if(!navigator.geolocation||!window.isSecureContext){locMsg="이 주소에서는 내 위치를 쓸 수 없습니다.";return msg()}
+  if(!me){locMsg="내 위치를 찾는 중입니다.";msg()}
+  watchId=navigator.geolocation.watchPosition(p=>{
+    me=[p.coords.latitude,p.coords.longitude,p.coords.accuracy||0];locMsg="";msg();showMe();if(!allView)listMap();
+  },e=>{
+    if(e.code===1){stopWatch();locMsg="위치 권한이 꺼져 있어 내 위치가 안 보입니다. 브라우저 설정에서 위치를 허용해 주세요."}
+    else if(!me)locMsg="내 위치를 아직 찾지 못했습니다.";
+    msg();
+  },{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+}
+let opening=null;
+function openMap(){
+  if(map0){map0.invalidateSize();return drawMap()}
+  drawMap();
+  if(opening)return;
+  opening=loadLeaflet().then(l=>{
+    L=l;map0=L.map("map",{zoomControl:false}).setView([36.4,128],7);layer=L.layerGroup().addTo(map0);
+    let okTile=false;
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'})
+      .on("tileload",()=>{okTile=true;if(tileMsg){tileMsg="";msg()}}).on("tileerror",()=>{if(!okTile){tileMsg="지도 배경을 불러오지 못했습니다.";msg()}}).addTo(map0);
+    tileMsg="";drawMap();showMe();
+  }).catch(()=>{opening=null;tileMsg="지도를 불러오지 못했습니다. 인터넷 연결을 확인하고 지도를 다시 눌러 주세요.";msg()});
+}
+function setTab(t){
+  mapOn=t==="map";$("mapv").hidden=!mapOn;$("day").hidden=mapOn;
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));
+  scrollTo({top:0});
+  if(mapOn){openMap();startWatch()}else stopWatch();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopWatch();else if(mapOn)startWatch()});
+$("mall").addEventListener("click",()=>{allView=!allView;drawMap()});
+$("locate").addEventListener("click",()=>{follow=true;if(me)showMe();else startWatch()});
+$("mlist").addEventListener("click",e=>{const b=e.target.closest(".ps");if(!b||!map0)return;const s=stopsOf(cur)[+b.dataset.s];if(s&&s.p){map0.setView(s.p,16);$("map").scrollIntoView({block:"center"})}});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select")||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+function todayIndex(){const t=new Date();if(t.getFullYear()!==2027||t.getMonth()!==0)return 0;const i=t.getDate()-2;return i>=0&&i<DAYS.length?i:0}
+go(todayIndex());
+/* 함께 보기: 로그인한 사람끼리 같은 일정 */
+if(window.claude&&claude.use)claude.use("db").then(db=>{
+  if(!db)return;
+  db.collection("days").onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length&&!DB)return;
+    const m={};snap.docs.forEach(d=>{const k=/^d(\d+)$/.exec(d.id);if(k){const v=d.data();m[+k[1]]={...(Array.isArray(v.rows)?{rows:v.rows.map(r=>{const a=[String(r&&r.t||""),String(r&&r.x||""),String(r&&r.q||""),String(r&&r.p||"")];while(a.length>2&&!a[a.length-1])a.pop();return a})}:{}),...(v.sel==="hi"||v.sel==="lo"?{sel:v.sel}:{})}}});
+    DB=db;SH=m;if(shStatus!=="denied")shStatus="shared";
+    if(editing<0)render();
+  },()=>{});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
