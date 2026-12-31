@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>1월 전국일주</title>
-<meta name="claude:search" content="12박 13일 자동차 국내 일주 일정을 날짜별로 보는 여행 앱입니다. 날짜를 고르면 그날의 시간표가 세로 타임라인으로 먼저 나오고, 식사·찻집·이동·숙소 구분 라벨, 대표 산책로, 주의사항이 함께 보입니다. 장소마다 네이버지도 검색과 전화 연결 링크가 붙어 있고, 맨 아래에서 그날 묵을 숙소를 고급과 가성비 중에 고를 수 있습니다. 지도 탭에서는 그날 자동차 경로와 들르는 곳, 내 위치를 보고, 확인 탭에서는 전화하거나 예약할 곳을 체크합니다. 여행 일정표, 트립 플래너와 비슷합니다.">
+<meta name="claude:search" content="12박 13일 자동차 국내 일주 일정을 날짜별로 보는 여행 앱입니다. 날짜를 고르면 그날의 시간표가 세로 타임라인으로 먼저 나오고, 식사·찻집·이동·숙소 구분 라벨, 대표 산책로, 주의사항이 함께 보입니다. 장소마다 네이버지도 검색과 전화 연결 링크가 붙어 있고, 맨 아래에서 그날 묵을 숙소를 고급과 가성비 중에 고를 수 있습니다. 지도 탭에서는 그날 자동차 경로와 들르는 곳, 내 위치를 봅니다. 여행 일정표, 트립 플래너와 비슷합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light dark;
@@ -135,19 +135,6 @@ main{max-width:640px;margin:0 auto;padding:18px 16px calc(32px + env(safe-area-i
 .alt{margin:8px 0 0;font-size:14px;line-height:1.5}
 .alt b{color:var(--sub)}.alt span{color:var(--sub)}
 .alt a{display:inline-block;padding:10px 8px;margin:-10px 0;font-weight:600}
-#chkv{max-width:640px;margin:0 auto;padding:16px 16px 24px}
-#chkv h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
-#chkv>p{margin:4px 0 0;font-size:14px;color:var(--sub)}
-#chkv h3{margin:20px 0 6px 2px;font-size:15px;font-weight:700;color:var(--sea)}
-.ck{list-style:none;margin:0;padding:0 14px;background:var(--surface);border-radius:18px;box-shadow:0 0 0 1px var(--line) inset}
-.ck li{border-top:1px solid var(--line);padding:4px 0 8px}
-.ck li:first-child{border-top:0}
-.ck label{display:flex;gap:12px;align-items:flex-start;padding:8px 0 4px;min-height:44px;cursor:pointer}
-.ck input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--sea)}
-.ck b{display:block;font-size:16px;font-weight:600;line-height:1.4}
-.ck small{display:block;font-size:14px;line-height:1.45;color:var(--sub)}
-.ck .acts{margin:2px 0 4px 34px}
-.ck .done b{text-decoration:line-through;color:var(--sub);font-weight:500}
 .end{margin-top:28px;text-align:center;color:var(--sub);font-size:15px}
 
 .pager{display:flex;gap:8px;margin-top:22px}
@@ -190,8 +177,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
  <p class="mmsg" id="mmsg" role="status"></p>
  <ol class="mlist" id="mlist"></ol>
 </section>
-<section id="chkv" hidden aria-label="확인할 곳"></section>
-<div class="tabs" role="group" aria-label="화면 선택"><button type="button" data-tab="day" aria-pressed="true">일정</button><button type="button" data-tab="map" aria-pressed="false">지도</button><button type="button" data-tab="chk" aria-pressed="false" id="tabchk">확인</button></div>
+<div class="tabs" role="group" aria-label="화면 선택"><button type="button" data-tab="day" aria-pressed="true">일정</button><button type="button" data-tab="map" aria-pressed="false">지도</button></div>
 
 <script>
 {
@@ -215,33 +201,9 @@ const ALT={"안성식당 여수 동문로":["유정해장국","돼지 등뼈 해
 "한꾼에88 여수":["이순신갈비탕 중앙점","월 08:30~20:30, 일요일 휴무 · 이용자 제보 시간","이순신갈비탕 중앙점 여수"],
 "환기 여수 이순신광장로 126":["와이드 커피 스탠드","고소3길 64 · 월요일 영업 미확인","와이드커피스탠드 여수"],
 "연양정원 여주":["홀인원쌈밥집","차로 가야 함 · 쌈밥·청국장, 라스트오더 19:00, 연중무휴","홀인원쌈밥집 여주"]};
-/* 확인 탭: [언제까지, 어디, 무엇을, 전화, 지도 검색어] */
-const CALLS=[["지금","기장 숙소 예약","1/2 빈방·가격 (마티에 · 뉴시즈)","","마티에 오시리아"],
-["지금","춘천 에스턴호텔 예약","1/9 토요일 · 13시 체크인 객실 · 11:10 주차 · '도보 전용' 상품은 주차 안 됨","","춘천 에스턴호텔"],
-["지금","더 호텔 속초 예약","1/10~11 2박 · 만차일 때 주차할 곳","","더 호텔 속초"],
-["지금","나머지 평일 숙소 예약","진주 · 여수 · 순천 · 전주 · 공주 · 여주 · 강릉 · 죽변"],
-["1/3까지","안성식당","1/4 점심 영업 여부","","안성식당 여수 동문로"],
-["1/3까지","한꾼에88","1/4 저녁 영업 여부","061-655-2020"],
-["1/3까지","환기 (찻집)","1/4 월요일 영업 · 여는 시각","010-4813-7621"],
-["1/3까지","호텔 케니 여수","1/4 11:40 주차 · 우리 차가 주차타워에 들어가는지","061-924-5000"],
-["1/4","순천만습지","1/5 개방 여부 (조류인플루엔자) · 매표 마감","061-749-3114"],
-["1/4","순천 숙소","1/5 12시 주차 · 짐 보관"],
-["1/5","라한호텔 전주","1/6 11:20 주차 (라한에 묵을 때)","063-232-7000"],
-["1/5","경기전","1/6 정전 공사 끝났는지","063-281-2788"],
-["1/5","교동다원","1/6 영업시간","063-282-7133"],
-["1/5","다문","1/6 저녁 떡갈비 단품 되는지","063-288-8607"],
-["1/6","고마나루돌쌈밥","1/7 저녁 영업 여부","041-857-9999"],
-["1/7","연양정원","1/8 저녁 식사 주문 마감 · 카드 되는지","0507-1363-1312"],
-["1/9 저녁","자작나무숲","1/10 입산 통제 · 눈 특보","033-463-0044"],
-["1/11","금학칼국수","1/12 저녁 영업 여부","033-646-0175"],
-["1/12","서지초가뜰 (찻집)","1/13 10:30에 여는지 · 안 열면 바로 죽변으로","033-646-4430"],
-["1/12","방파제회센터 7호","1/13 점심 영업 · 해삼·멍게 뺀 물회","0507-1425-6696"],
-["1/12","진해식당","1/13 17:00 영업 · 차돌박이 단품","","진해식당 죽변"],
-["1/13","동해안횟집펜션","1/14 물회 단품 · 해삼·멍게 빼기","0507-1323-3952"]];
-
 const KEY="trip2027jan";
-let S={sel:{},rows:{},chk:{}};
-try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==="object")S={...S,...x,sel:{...(x.sel||{})},rows:{...(x.rows||{})},chk:{...(x.chk||{})}}}catch(e){}
+let S={sel:{},rows:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==="object")S={...S,...x,sel:{...(x.sel||{})},rows:{...(x.rows||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const map=q=>"https://map.naver.com/p/search/"+encodeURIComponent(q);
@@ -468,23 +430,11 @@ function openMap(){
   }).catch(()=>{opening=null;tileMsg="지도를 불러오지 못했습니다. 인터넷 연결을 확인하고 지도를 다시 눌러 주세요.";msg()});
 }
 function setTab(t){
-  mapOn=t==="map";$("mapv").hidden=!mapOn;$("day").hidden=t!=="day";$("chkv").hidden=t!=="chk";document.querySelector("nav").hidden=t==="chk";
+  mapOn=t==="map";$("mapv").hidden=!mapOn;$("day").hidden=mapOn;
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));
   if(t==="day")toNow();else scrollTo({top:0});
   if(mapOn){openMap();startWatch()}else stopWatch();
 }
-const ckId=c=>c[0]+c[1];
-function drawChk(){
-  const left=CALLS.filter(c=>!S.chk[ckId(c)]).length;
-  $("tabchk").textContent=left?"확인 "+left:"확인";
-  let out="",when="";
-  CALLS.forEach((c,i)=>{const [w,n,what,tel,q]=c,on=!!S.chk[ckId(c)];
-    if(w!==when){out+=(when?"</ul>":"")+`<h3>${esc(w)}</h3><ul class="ck">`;when=w}
-    out+=`<li class="${on?"done":""}"><label><input type="checkbox" id="ck${i}" data-c="${i}" ${on?"checked":""}><span><b>${esc(n)}</b><small>${esc(what)}</small></span></label>${tel||q?`<div class="acts">${tel?`<a href="tel:${tel.replace(/[^0-9]/g,"")}">${ICON_TEL}${esc(tel)}</a>`:""}${q?`<a href="${map(q)}" target="_blank" rel="noopener">${ICON_MAP}지도</a>`:""}</div>`:""}</li>`});
-  $("chkv").innerHTML=`<h2>${left?"확인할 곳 "+left+"개 남음":"모두 확인했습니다"}</h2><p>체크한 것은 이 기기에만 저장됩니다.</p>${out}</ul>`;
-}
-$("chkv").addEventListener("change",e=>{const i=e.target.dataset.c;if(i==null)return;const k=ckId(CALLS[i]);if(e.target.checked)S.chk[k]=1;else delete S.chk[k];save();drawChk();const n=$("ck"+i);if(n)n.focus({preventScroll:true})});
-drawChk();
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopWatch();else{if(mapOn)startWatch();if(editing<0)render()}});
 $("mall").addEventListener("click",()=>{allView=!allView;drawMap()});
