@@ -331,7 +331,7 @@ function draw(){
 }
 function centerDay(){const b=$("strip").children[cur];$("strip").scrollLeft=b.offsetLeft-($("strip").clientWidth-b.offsetWidth)/2}
 function toNow(){const el=tab==="day"&&document.querySelector(".tl .now");scrollTo({top:el?Math.max(0,el.getBoundingClientRect().top+scrollY-innerHeight*.3):0})}
-function go(i){if(i<0||i>=DAYS.length)return;cur=i;if(location.hash!=="#d"+(i+1))history.replaceState(null,"","#d"+(i+1));draw();centerDay();toNow()}
+function go(i){if(i<0||i>=DAYS.length)return;cur=i;draw();centerDay();toNow()}
 function setTab(t){
   tab=t;$("toast").hidden=true;$("day").hidden=t!=="day";$("places").hidden=t!=="places";$("mapv").hidden=t!=="map";
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));
@@ -401,7 +401,6 @@ $("places").addEventListener("click",e=>{const b=e.target.closest("button");if(!
   openItem(+b.dataset.day,b.dataset.open)});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
 addEventListener("resize",centerDay);
-addEventListener("hashchange",()=>{const m=location.hash.match(/^#d(\d+)$/);if(m)go(+m[1]-1)});
 
 /* ── 지도 ── */
 let L=null,map0=null,layer=null,meDot=null,meRing=null,me=null,watchId=null,allView=false,follow=false,drawn="",locMsg="",tileMsg="";
@@ -492,12 +491,15 @@ function openMap(){
 $("mall").addEventListener("click",()=>{allView=!allView;drawMap()});
 $("locate").addEventListener("click",()=>{follow=true;if(me)showMe();else startWatch()});
 $("mlist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!map0)return;const s=stopsOf(cur)[+b.dataset.s];if(s&&s.p){map0.setView(s.p,16);$("map").scrollIntoView({block:"center"})}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){stopWatch();clearTimeout(syncT)}else{sync();if(tab==="map")startWatch();if(!sheet.open)draw()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopWatch();clearTimeout(syncT)}else{sync();if(tab==="map")startWatch();if(!sheet.open){const n=new Date().toDateString();if(n!==opened){opened=n;allView=false;go(today())}else draw()}}});
 
-const T=new Date(),trip=T.getFullYear()===2027&&T.getMonth()===0&&T.getDate()>=2&&T.getDate()<=14,H=/^#d(\d+)$/.exec(location.hash);
+/* 열면 늘 오늘(여행 중) 아니면 첫날. 켜 둔 채 날이 바뀌어도 다시 볼 때 오늘로 */
+const today=()=>{const t=new Date(),n=t.getDate()-2;return t.getFullYear()===2027&&t.getMonth()===0&&DAYS[n]?n:0};
+let opened=new Date().toDateString();
+if(location.hash)history.replaceState(null,"",location.pathname);
 history.scrollRestoration="manual";
 addEventListener("load",()=>{centerDay();toNow()});
-go(trip?T.getDate()-2:H&&DAYS[H[1]-1]?H[1]-1:0);
+go(today());
 sync();
 }
 </script>
