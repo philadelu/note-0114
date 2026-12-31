@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f4f5f7">
 <title>1월 전국일주</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="전국일주">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 운동 앱과 같은 색과 짜임: 카드 · 민트 단추. 바탕은 밝게 */
@@ -97,6 +101,7 @@ h1{font-size:25px;line-height:1.3;font-weight:700}
 .ml a{flex:none;width:48px;height:48px;display:grid;place-items:center;color:var(--sub)}
 #mmsg{margin-top:10px}
 
+.inst{margin-top:10px}
 /* 아래 탭 */
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #tabs button{flex:1;max-width:187px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;color:var(--sub)}
@@ -118,6 +123,9 @@ dialog[open]{animation:up .18s ease-out}
 .two{display:flex;gap:8px;margin-top:16px}
 .two>*{flex:1}
 dialog h3{margin-top:24px;font-size:15px;font-weight:500;color:var(--sub)}
+.near{margin-top:16px;display:grid;gap:8px}
+.near b{font-size:18px;font-weight:600}
+.near p{margin:-6px 0 4px;font-size:16px;color:var(--sub)}
 .cd{list-style:none;padding:0}
 .cd li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .cd div{flex:1}
@@ -181,6 +189,22 @@ const PLACE={"대왕암공원":[35.4924,129.4402],"롯데프리미엄아울렛 �
 /* 날짜별 자동차 경로 (OSRM으로 미리 뽑은 도로 선) */
 const ROUTE=["sa|wEsagtWqd@exChMyrBsi@gU`Um_Ah}EqcGja@uzBffAdQjKi}@kKh}@gfAeQay@rhDjZ|oCwbAl~Ef~@dn@xdA|gFzv@bd@zbBoGb|HtkAt`BhsBxuAhn@d{Ckb@pwGzpBea@_YPvdA`nC~s@pfCa@`{E~~CdwCmi@xpCtn@vo@ukAx`@qC","kvwuEidtsWfe@xe@sIvj@xm@zgBo^brAbv@n`AhCprBvu@fx@u~C~kBub@htD{~@bw@s_@vzAs{Ahp\\f\\h{H{Zl~Er[bjB_Ht~AslAllD}yD|dAq|Af`DkAjmDvr@~lFecBpeJ_]noI|q@`{CnMrsDny@zrBj@nqD}}A~sGye@j|FdAfzCxgAvfBbIfuBzw@~dCpoA|l@hcFh`@vvBdmCra@~jBvtAxiAp{@dfJks@j{A{B~xGw|@rxA","qjxuEe}wlWpw@xdHt_FweFxy@o}B`sBhW|mAfzBf_Afk@n{BbnGjIp`Cp~Ap~Cvd@diC|BveFfaAbiAjLffCxxBv`FpaB~oAzErzBbpAhzAtKpvCtr@jaBuHjgAhi@jVllAq\\tm@fdChdCjcD~bGeP~rBwuAtsBsIpM_{Bpf@qv@fbBf_BbtBvi@`gCbhBde@p`BzgArHzjBonEpvAcFhG}r@","s~_sEelsjWm@`[y}An]_[f|AubA`iBurAyAlO`m@sNxmCck@h_Ag{@f_@at@fjCasDpmDy{Bxy@avAl|B_w@ru@_qAll@_p@xu@aXn`B|o@pyDoFtfBaiD_n@lHga@`r@yYsOc_@aQ_BuWeBg[|]oTmuA","c|etE{hhiWylAgn@gKwsDc_DmBchInoG{lEhy@sbHpuE{qDtH_bEloBwhDci@ihFzkA_ya@d`Y}hJgwBkaK||BemDihBwxJokAsgChhDgdDfn@msHn`JuvNf{Hio@vhDc|AfjA","qoryEuuagWqrByToqAt^ap@w\\}`An_AkgAaw@ksAoIep@hg@g~CpdH}`BpdA_cHceCuyA~J{rAbv@maHiV_tBnW}fC~kCauIp`DqzDvVihE}CwiFcwAybDtPqnGey@}qCd\\ksMexAl\\e}@u|@b^wo@iz@ocAaVasAukC","ssp}Eks{fWxh@ckAqmDwhDwZcuGm~@m~Ad@o_FnhAs~CcnGq`GyfAudGwjGojC{|Cw}Es_Exf@axIwv@}rPszNcnBzKucAnzAymEtA{`ClaBkwRds@yvIkdBkzFj`AalElcDerSjMkxDr_BwpAynIxsAenUgwBg`JcfF`xBoZobD","qxrbFqudjWn]|Jjl@_w@oJyyDl`AygCuGm}Dgc@kw@pJuvAokBs{A}sBcpDoPij@~e@gWaeEydFov@ilCotAurBkdAvz@{sDrB_x@ky@y~@cuCovCaQmvBktA{hCof@yrD}_FwmA`r@{yDeHm_Azh@wsC~FgpA|s@kgBlyCs{DfvDgl@znDojA~aA}[b`B}_DfhAyq@deBsK~hBwnAdiByyEeLywBhdD{cCmPs`A`Yk~@qpAijAqTs_AncD}qChrDoOjrA","qzcfFanojWsoDgpJ_oA~YmbDywAyuB|p@a}KugEo]{x@TetDke@weAxCwlBv|@yyAcrA}zHstAei@ie@gsD{k@wgAytBke@k`AwqCijDemBa|CyiJkUoqBvd@{{@pIgvBbo@o_B|yAyx@eIgv@|_Bgx@uJc`B`bAzhB|j@fJddBimAzf@pRn\\_{@nuBrD~TmqA`eAeSpFgl@xsBcsBny@nf@kq@gk@}{BzwBqFfl@i}@vIw\\zzAouBsDw\\|z@sf@oRaY`m@gvAz`@}nAuqBs~Be~A}rA}hDNisAeiDsl@m~AkuCedBiiJutBwwBoc@kcCvl@k}Mzt@}yDfXiyFmJq~EzzAqzAgK{cB","","shbhFor{oW|rE{jAeNrbCnX`eArRct@dpDjh@`iEcK|hBiw@jpAesBhYcvBboCq{Fdf@_fCrhBcaCbxEoqBlpAmnBfuC_qAzgAs~BbmA_z@reJixChwCzCcQe_E`uEipBrs@lEnfBqxCi]qaBkiAowA~Rgc@","ybteFy|zqWtsAh~Eex@faAhiDjObnBwgB|eDcuRlfCoSj~AslCjbGiPzhComBWgsCfiDy`EbnCkp@n}Lry@byBue@xqKwuQljB{fAnQq`B`dJatDptD_vGb~CckAzuBojD~hDox@xvHtuAznDquDxlIw[ncDkaBnaAmdDfgBgMaiAu~A","q{daF}n|tWhgAh_BdkIii@t|JxoEbkCmn@t}D_fE~oUwjGvoE``@jtA~nA~}ET`kGneDboIv_BfgGbWp]o_AheKeHlqNjoFbtHseAnzKvb@f~Rl_FvjGqt@duAjdBtkGwaAjwEw{C"];
 const CITYPT=["마티에 오시리아","진주 골든튤립호텔 남강","호텔 케니 여수","순천만에스호텔","라한호텔 전주","공주 초이한옥호텔","남한강 썬밸리 호텔 여주","춘천 에스턴호텔","더 호텔 속초",null,"세인트존스 호텔 강릉","호텔 파인 죽변",[36.0433,129.368]];
+/* 찾기 좋은 동네: [시·군, 숙소 동네, 까닭, 가운데 좌표, {종류: 그때 있는 곳}] */
+const AREA=[
+["부산","기장읍 시랑리","오시리아 관광단지 안이라 이케아와 롯데아울렛을 걸어서 다닙니다.",[35.1889,129.2143],{"저녁":"오시리아","카페":"신세계사이먼 부산 프리미엄 아울렛"}],
+["진주","대안동 · 본성동","진주성과 중앙시장 사이라 낮 구경과 밤 산책을 모두 걸어서 합니다.",[35.1925,128.0835],{"점심":"진주성","카페":"진주성","저녁":"진주성"}],
+["여수","중앙동 · 교동 · 충무동","이순신광장 둘레라 해양공원과 낭만포차 거리까지 걸어갑니다.",[34.7393,127.7359],{"점심":"여수 이순신광장","카페":"여수 이순신광장","저녁":"여수 이순신광장"}],
+["순천","풍덕동","국가정원 동문 쪽이라 낮에 차를 두고 다니기 좋습니다.",[34.932,127.514],{"점심":"순천만국가정원","카페":"순천만습지","저녁":"순천 풍덕동"}],
+["전주","풍남동 · 전동","한옥마을 입구라 경기전과 남부시장, 객리단길까지 걸어갑니다.",[35.8145,127.1505],{"점심":"전주한옥마을","카페":"전주한옥마을","저녁":"전주한옥마을"}],
+["공주","금성동 · 중동","공산성 앞에서 제민천까지라 하루 종일 걸어서 다닙니다.",[36.4605,127.1235],{"점심":"공주 공산성","카페":"공주 제민천","저녁":"공주 공산성"}],
+["여주","연양동","출렁다리 남쪽입니다. 저녁에는 다리가 닫혀서 신륵사 쪽(천송동)에 묵으면 걸어서 못 돌아옵니다.",[37.2931,127.6607],{"점심":"여주 신륵사","카페":"여주 신륵사","저녁":"여주 연양동"}],
+["춘천","근화동","공지천 옆이라 의암호 산책이 가깝고, 스카이워크와 명동은 택시로 금방입니다.",[37.872,127.716],{"점심":"춘천 삼천동","카페":"춘천 공지천","저녁":"소양강 스카이워크"}],
+["속초","조양동","청초호와 속초해변 사이입니다. 이틀을 같은 곳에 묵습니다.",[38.1915,128.5975],{"점심":"인제 자작나무숲","저녁":"속초관광수산시장"}],
+["속초","조양동","청초호와 속초해변 사이입니다. 전날과 같은 숙소입니다.",[38.1915,128.5975],{"점심":"속초 청초호","카페":"속초 청초호","저녁":"속초관광수산시장"}],
+["강릉","강문동","강문해변 앞이라 초당 순두부마을과 경포호를 걸어서 다닙니다.",[37.7935,128.9195],{"점심":"강릉 초당동","카페":"강릉 강문해변","저녁":"강릉중앙시장"}],
+["울진","죽변면 죽변리","죽변항 둘레라 등대와 용의꿈길을 걸어서 다닙니다.",[37.057,129.4225],{"카페":"강릉 경포","점심":"죽변항","저녁":"죽변항"}],
+["영덕","","",null,{"카페":"영덕 영해면","점심":"영덕 남정면"}]
+];
 const KINDS=["점심","저녁","카페","일정","이동"];
 const PLACEK=["아침","점심","저녁","카페"];
 const $=id=>document.getElementById(id);
@@ -300,7 +324,8 @@ function nowRow(){
 }
 const candText=o=>o.c&&o.c.length?`후보 ${o.c.length}곳`:"";
 function placeCard(o,label,at){
-  if(!o.n)return `<div class="pc none"><button type="button" class="bd" data-open="${at}"><span class="lb">${label}</span><b>${label} 정하기</b><small>${candText(o)}</small></button></div>`;
+  const near=at==="stay"&&AREA[cur][1];
+  if(!o.n)return `<div class="pc none"><button type="button" class="bd" data-open="${at}"><span class="lb">${label}</span><b>${label} 정하기</b><small>${esc([near&&near+" 근처",candText(o)].filter(Boolean).join(" · "))}</small></button></div>`;
   return `<div class="pc"><button type="button" class="bd" data-open="${at}"><span class="lb">${esc(label)}</span><b>${esc(o.n)}</b>${o.m?`<small>${esc(o.m)}</small>`:""}</button>${o.q?`<a class="go" href="${naver(o.q)}" target="_blank" rel="noopener" aria-label="${esc(o.n)} 네이버지도">${I.nav}</a>`:""}</div>`;
 }
 function drawDay(){
@@ -311,7 +336,7 @@ function drawDay(){
    ${d.stay?`<li><time>밤</time>${placeCard(d.stay,"숙소","stay")}</li>`:""}</ol>
    <button type="button" class="gray" data-add style="margin-top:14px">일정 추가</button>
    ${S[cur]?'<button type="button" class="text" data-reset>이 날을 처음 일정으로</button>':""}
-   ${b.note?`<p class="note">${esc(b.note)}</p>`:""}<p class="net"></p>`;drawNet();
+   ${b.note?`<p class="note">${esc(b.note)}</p>`:""}<p class="net"></p><div class="inst"></div>`;drawNet();drawInst();
 }
 /* ── 숙소 · 식당 모아 보기 ── */
 function drawPlaces(){
@@ -322,7 +347,7 @@ function drawPlaces(){
   const left=out.filter(x=>!x[2].n).length;
   $("places").innerHTML=`<h1>숙소 · 식당</h1><div class="seg" role="group" aria-label="종류">${["숙소","식당","카페"].map(k=>`<button type="button" data-want="${k}" aria-pressed="${k===want}">${k}</button>`).join("")}</div>
    ${want==="숙소"?`<p class="sub">${left?`${out.length}박 중 ${left}박을 아직 안 정했습니다.`:"모두 정했습니다."}</p>`:""}
-   <ul class="pl">${out.map(([i,at,o,k])=>`<li><button type="button" data-day="${i}" data-open="${at}" class="${o.n?"":"no"}"><span class="dt">${DAYS[i].d}<small>${DAYS[i].c}</small></span><span class="nm"><b>${o.n?esc(o.n):"정하기"}</b><small>${[k&&k+" "+esc(o.t),candText(o)].filter(Boolean).join(" · ")}</small></span>${I.right}</button></li>`).join("")}</ul><p class="net"></p>`;drawNet();
+   <ul class="pl">${out.map(([i,at,o,k])=>`<li><button type="button" data-day="${i}" data-open="${at}" class="${o.n?"":"no"}"><span class="dt">${DAYS[i].d}<small>${DAYS[i].c}</small></span><span class="nm"><b>${o.n?esc(o.n):"정하기"}</b><small>${[k?k+" "+esc(o.t):!o.n&&AREA[i][1],candText(o)].filter(Boolean).join(" · ")}</small></span>${I.right}</button></li>`).join("")}</ul><p class="net"></p>`;drawNet();
 }
 function draw(){
   [...$("strip").children].forEach((b,i)=>b.setAttribute("aria-current",i===cur));
@@ -345,15 +370,23 @@ const closeSheet=()=>{if(sheet.open)sheet.close()};
 const target=d=>at==="stay"?d.stay:d.rows[at];
 const head=(small,title)=>`<div class="sh"><div><p class="sub">${esc(small)}</p><h2>${esc(title)}</h2></div><button type="button" class="x" data-x aria-label="닫기">${I.x}</button></div>`;
 function show(html){sheet.innerHTML=html;if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+/* 직접 고를 때: 어느 동네가 좋은지와 그 근처 찾기 */
+function nearHtml(i,stay,label){
+  const [city,dong,why,,by]=AREA[i];
+  if(stay)return `<div class="near"><b>${esc(city)} ${esc(dong)}</b><p>${esc(why)}</p>${dong.split(" · ").map(d=>`<a class="gray" href="${naver(city+" "+d+" 숙소")}" target="_blank" rel="noopener">${I.nav}${esc(d)} 숙소 찾기</a>`).join("")}</div>`;
+  const w=by[label];if(!w)return"";
+  const kind=label==="카페"?"카페":"맛집";
+  return `<div class="near"><a class="gray" href="${naver(w+" "+kind)}" target="_blank" rel="noopener">${I.nav}${esc(w)} 근처 ${label==="카페"?"카페":"식당"} 찾기</a></div>`;
+}
 function openItem(i,a){
   day=i;at=a==="stay"?a:+a;const o=target(dayOf(i));if(!o)return;
   const stay=at==="stay",label=stay?"숙소":o.k,isPlace=stay||PLACEK.includes(o.k),b=DAYS[i];
   show(head([b.d+" "+b.w,stay?"숙소":[o.t,isPlace?label:""].filter(Boolean).join(" ")].filter(Boolean).join(" · "),o.n||"숙소 정하기")+
    (o.m?`<p class="memo">${esc(o.m)}</p>`:"")+
    (o.n&&(o.q||o.p)?`<div class="two">${o.q?`<a class="gray" href="${naver(o.q)}" target="_blank" rel="noopener">${I.nav}길찾기</a>`:""}${o.p?`<a class="gray" href="tel:${esc(o.p.replace(/[^0-9+]/g,""))}">${I.tel}${esc(o.p)}</a>`:""}</div>`:"")+
-   (isPlace?`<h3>${o.n?"다른 곳으로 바꾸기":"어디로 할까요?"}</h3>
+   (isPlace?nearHtml(i,stay,label)+`<h3>${o.n?"다른 곳으로 바꾸기":"정한 숙소 적기"}</h3>
     <form class="new" data-form="new"><input name="n" id="newn" placeholder="${stay?"숙소":label==="카페"?"카페":"식당"} 이름" aria-label="새 이름" autocomplete="off"><button type="submit">넣기</button></form>
-    ${o.c&&o.c.length?`<ul class="cd">${o.c.map((c,j)=>`<li><div><b>${esc(c.n)}</b>${c.m?`<small>${esc(c.m)}</small>`:""}</div><a href="${naver(c.q||c.n)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} 네이버지도">${I.nav}</a><button type="button" data-pick="${j}">고르기</button></li>`).join("")}</ul>`:""}`:"")+
+    ${o.c&&o.c.length?`<h3>후보</h3><ul class="cd">${o.c.map((c,j)=>`<li><div><b>${esc(c.n)}</b>${c.m?`<small>${esc(c.m)}</small>`:""}</div><a href="${naver(c.q||c.n)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} 네이버지도">${I.nav}</a><button type="button" data-pick="${j}">고르기</button></li>`).join("")}</ul>`:""}`:"")+
    (o.n?`<div class="two" style="margin-top:22px"><button type="button" class="gray" data-edit>내용 고치기</button><button type="button" class="gray" data-del>${stay?"숙소 비우기":"일정 지우기"}</button></div>`:""));
 }
 function openForm(o){
@@ -392,6 +425,7 @@ sheet.addEventListener("submit",e=>{
 $("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b){allView=false;go(+b.dataset.i)}});
 $("day").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.open!=null)return openItem(cur,b.dataset.open);
+  if(b.hasAttribute("data-inst")){const p=ask;ask=null;p.prompt();p.userChoice.finally(drawInst);return}
   if(b.hasAttribute("data-add")){day=cur;at=null;return openForm()}
   if(b.hasAttribute("data-reset")){const before=copy(S);delete S[cur];save();draw();toast("처음 일정으로 되돌렸습니다",()=>{S=before;save();draw()})}
 });
@@ -401,6 +435,16 @@ $("places").addEventListener("click",e=>{const b=e.target.closest("button");if(!
   openItem(+b.dataset.day,b.dataset.open)});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
 addEventListener("resize",centerDay);
+
+/* ── 앱으로 설치 ── */
+let ask=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isApple=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function drawInst(){const e=document.querySelector(".inst");if(!e)return;
+  e.innerHTML=isApp()?"":ask?'<button type="button" class="gray" data-inst>앱으로 설치</button>':isApple?'<p class="sub">앱으로 쓰려면 사파리에서 공유 단추를 누르고 "홈 화면에 추가"를 고르세요.</p>':""}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;drawInst()});
+addEventListener("appinstalled",()=>{ask=null;drawInst()});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* ── 지도 ── */
 let L=null,map0=null,layer=null,meDot=null,meRing=null,me=null,watchId=null,allView=false,follow=false,drawn="",locMsg="",tileMsg="";
@@ -453,6 +497,7 @@ function drawMap(){
     on.forEach(s=>{let p=s.p,n=0;while(n<8&&used.some(u=>distKm(u,p)<.06)){n++;p=[s.p[0]+.0007*Math.sin(n*2.4),s.p[1]+.0009*Math.cos(n*2.4)]}used.push(p);s.at=p;
       L.marker(p,{icon:pin(s.no,28,s.st?"st":""),title:s.n}).bindPopup(`<b>${esc(s.n)}</b><br>${esc(s.t)} · <a href="${naver(s.q)}" target="_blank" rel="noopener">길찾기</a>`).addTo(layer);pts.push(p)});
   }
+  if(!allView&&AREA[cur][3]&&!stops.some(s=>s.st&&s.p)){L.circle(AREA[cur][3],{radius:450,color:"#00745f",weight:2,fillOpacity:.15}).bindTooltip("숙소 찾기 좋은 곳 · "+AREA[cur][1]).addTo(layer);pts.push(AREA[cur][3])}
   if(pts.length)map0.fitBounds(pts,{padding:[26,26],maxZoom:15,animate:false});
 }
 function showMe(){
