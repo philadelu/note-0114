@@ -103,8 +103,7 @@ h1{font-size:25px;line-height:1.3;font-weight:700}
 #tabs svg{width:26px;height:26px}
 #tabs [aria-pressed=true]{color:var(--ink);font-weight:600}
 
-.net{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:20px;font-size:15px;color:var(--sub)}
-.net button{flex:none;height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:500}
+.net{margin-top:20px;font-size:15px;color:var(--sub)}
 /* 올라오는 창 */
 dialog{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:88dvh;margin:0 auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(0,0,0,.4)}
@@ -232,23 +231,22 @@ const save=()=>{
 };
 /* ── 다른 기기와 맞추기: 날마다 번호(rev)를 매겨, 바꾼 날만 올리고 나머지는 받는다 ── */
 const SERVER="https://note-0114.workout-alarm.workers.dev",NKEY="trip2027jan-net";
-let N={pass:"",rev:{},dirty:{}},syncT=0,busy=false,netMsg="";
-try{const n=JSON.parse(localStorage.getItem(NKEY)||"null");if(n)N={...N,...n};else Object.keys(S).forEach(i=>N.dirty[i]=1)}catch(e){}
+let N={rev:{},dirty:{}},syncT=0,busy=false,netMsg="";
+try{const n=JSON.parse(localStorage.getItem(NKEY)||"null");if(n)N={rev:n.rev||{},dirty:n.dirty||{}};else Object.keys(S).forEach(i=>N.dirty[i]=1)}catch(e){}
 const seen=DAYS.map((_,i)=>JSON.stringify(S[i]||null));
 const keepNet=()=>{try{localStorage.setItem(NKEY,JSON.stringify(N))}catch(e){}};
-const call=(path,opt={})=>fetch(SERVER+path,{...opt,headers:{Authorization:"Bearer "+N.pass,...(opt.body?{"Content-Type":"application/json"}:{})},signal:AbortSignal.timeout(12000)});
+const call=(path,opt={})=>fetch(SERVER+path,{...opt,headers:opt.body?{"Content-Type":"application/json"}:{},signal:AbortSignal.timeout(12000)});
 const setNet=m=>{if(m!==netMsg){netMsg=m;drawNet()}};
-function drawNet(){if(SERVER)document.querySelectorAll(".net").forEach(e=>e.innerHTML=N.pass?esc(netMsg):'<span>이 기기에만 저장됩니다.</span><button type="button" data-pass>다른 기기와 맞추기</button>')}
+function drawNet(){document.querySelectorAll(".net").forEach(e=>e.textContent=netMsg)}
 function take(i,rev,d){N.rev[i]=rev;delete N.dirty[i];if(d)S[i]=d;else delete S[i];seen[i]=JSON.stringify(d||null)}
 /* 창이 열려 있을 때는 받은 것을 넣지 않는다(적던 글과 순서가 어긋나지 않게) */
 async function sync(){
   clearTimeout(syncT);
-  if(!N.pass||busy)return;busy=true;let changed=false;
+  if(busy)return;busy=true;let changed=false;
   try{
     for(const i of Object.keys(N.dirty)){
       const sent=JSON.stringify(S[i]||null);
       const r=await call("/"+i,{method:"PUT",body:JSON.stringify({base:N.rev[i]||0,d:S[i]||null})});
-      if(r.status===401){N.pass="";keepNet();netMsg="";drawNet();return askPass("비밀번호가 맞지 않습니다.")}
       if(r.status===409){
         const o=await r.json();
         if(sheet.open)continue;
@@ -263,15 +261,12 @@ async function sync(){
     const {days}=await r.json();
     if(!sheet.open)for(const i in days)if(!N.dirty[i]&&days[i].rev!==N.rev[i]){take(i,days[i].rev,days[i].d);changed=true}
     setNet(Object.keys(N.dirty).length?"저장하는 중입니다.":"모든 기기에 저장됩니다.");
-  }catch(e){setNet(e.message==="429"?"비밀번호를 여러 번 틀려 잠시 멈췄습니다. 10분 뒤에 됩니다.":"인터넷에 연결되면 다른 기기에도 저장됩니다.")}
+  }catch(e){setNet("인터넷에 연결되면 다른 기기에도 저장됩니다.")}
   finally{
     busy=false;keepNet();
     if(changed){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()}
-    if(!document.hidden&&N.pass){clearTimeout(syncT);syncT=setTimeout(sync,6000)}
+    if(!document.hidden){clearTimeout(syncT);syncT=setTimeout(sync,6000)}
   }
-}
-function askPass(msg){
-  show(`<div class="sh"><div><h2>다른 기기와 맞추기</h2></div><button type="button" class="x" data-x aria-label="닫기">${I.x}</button></div><p class="memo">${esc(msg||"둘이 쓰는 비밀번호를 한 번만 넣으면 됩니다.")}</p><form class="new" data-form="pass"><input name="n" aria-label="비밀번호" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="submit">확인</button></form>`);
 }
 addEventListener("online",sync);
 const dayOf=i=>S[i]||DAYS[i];
@@ -389,7 +384,6 @@ sheet.addEventListener("click",e=>{
 sheet.addEventListener("submit",e=>{
   e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)||"").trim(),n=g("n"),kind=e.target.dataset.form;
   if(!n)return;
-  if(kind==="pass"){N.pass=n;netMsg="맞추는 중입니다.";keepNet();closeSheet();drawNet();return sync()}
   if(kind==="new")return change(day,d=>at==="stay"?setStay(d,day,o=>putNew(o,n,day)):putNew(target(d),n,day),"바꿨습니다");
   if(kind==="add")return change(day,d=>{const k=g("k");d.rows.push({t:g("t"),k,n,m:g("m"),q:k==="이동"?"":query(n,day),p:g("p"),c:[]})},"넣었습니다");
   change(day,d=>{const o=target(d);if(o.n!==n&&(o.q||PLACEK.includes(o.k)))o.q=query(n,day);Object.assign(o,{n,m:g("m"),p:g("p")});if(at!=="stay")Object.assign(o,{t:g("t"),k:g("k")})},"저장했습니다");
@@ -397,14 +391,12 @@ sheet.addEventListener("submit",e=>{
 
 $("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b){allView=false;go(+b.dataset.i)}});
 $("day").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.hasAttribute("data-pass"))return askPass();
   if(b.dataset.open!=null)return openItem(cur,b.dataset.open);
   if(b.hasAttribute("data-add")){day=cur;at=null;return openForm()}
   if(b.hasAttribute("data-reset")){const before=copy(S);delete S[cur];save();draw();toast("처음 일정으로 되돌렸습니다",()=>{S=before;save();draw()})}
 });
 $("day").addEventListener("toggle",e=>{if(e.target.matches(".info"))infoOpen=e.target.open},true);
 $("places").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.hasAttribute("data-pass"))return askPass();
   if(b.dataset.want){want=b.dataset.want;return drawPlaces()}
   openItem(+b.dataset.day,b.dataset.open)});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
