@@ -141,6 +141,9 @@ form.ed label>*{color:var(--ink)}
 .half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:20;max-width:528px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:4px 6px 4px 18px;border-radius:14px;background:#17181c;color:#fff;font-size:16px}
 #toast button{flex:none;height:44px;padding:0 14px;font-weight:700}
+.warn{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1.5}
+.warn b{display:block;color:#c24a1f}.warn small{display:block;color:var(--sub);font-size:13px}
+.risk{display:block;color:#c24a1f;font-size:13px;font-weight:500;line-height:1.4}
 </style>
 </head>
 <body>
@@ -202,6 +205,18 @@ const AREA=[
 ["울진","죽변면 죽변리","죽변항 둘레라 등대와 용의꿈길을 걸어서 다닙니다.",[37.057,129.4225],{"카페":"죽변항","점심":"죽변항","저녁":"죽변항"}],
 ["영덕","","",null,{"카페":"영덕 영해면","점심":"영덕 남정면"}]
 ];
+/* 1/2 아침 예보로 본 운전 조심 구간 [정도, 구간, 까닭과 할 일]. 예보가 바뀌면 고치기 */
+const RISK={
+1:["주의","진주 가까운 고속도로","2일 눈 뒤 살얼음 · 눈이 왔으면 10:30 출발"],
+2:["주의","진주 → 광양","새벽 눈 · 쌓였으면 11:00 출발"],
+5:["위험할 수 있음","전주 → 공주","전날 저녁 눈 뒤 영하 10도 안팎 · 얼었으면 10:30 넘어 출발"],
+8:["위험할 수 있음","인제 산길 · 미시령터널 앞뒤","약한 눈과 바람 · 대설주의보면 가지 않기"],
+10:["주의","양양 → 강릉","센 옆바람 · 다리와 터널 나올 때"],
+11:["위험할 수 있음","강릉 → 삼척","눈 예보가 갈림 · 대설주의보면 가지 않기"]
+};
+/* 다음 날 길이 나쁘면 하루 더 묵을 수 있는 숙소 */
+const MORE={4:"1/7 길이 얼면 하루 더",7:"1/10 눈이 많으면 하루 더",10:"1/13 눈이 많으면 하루 더"};
+const moreHtml=i=>MORE[i]?`<small class="risk">${MORE[i]} · 무료취소로 예약</small>`:"";
 const KINDS=["점심","저녁","카페","일정","이동"];
 /* 날짜별 추천: [때(점 저 카), 이름, 인정받은 곳, 메뉴, 그날 영업, 전화, 지도 검색어, 좌표, 차로 가는 길 안내]. 거리는 bestOf가 잼 */
 const BEST=[
@@ -606,12 +621,12 @@ function nowRow(){
 const candText=o=>o.c&&o.c.length?`후보 ${o.c.length}곳`:"";
 /* 표 한 줄. 메모 · 전화 · 후보는 누르면 나온다 */
 function line(t,k,o,at,now){
-  return `<tr data-kind="${esc(k)}" class="${PLACEK.includes(k)||at==="stay"?"pl":""}${now?" now":""}"><td class="t"><span>${esc(t)}</span></td><td class="k"><span>${esc(k)}</span></td><td class="n"><button type="button" data-open="${at}">${o.n?esc(o.n):todo(cur,"숙소 정하기")}</button></td><td class="g">${o.n&&o.q?`<a href="${naver(o.q)}" target="_blank" rel="noopener" aria-label="${esc(o.n)} 네이버지도">${I.nav}</a>`:""}</td></tr>`;
+  return `<tr data-kind="${esc(k)}" class="${PLACEK.includes(k)||at==="stay"?"pl":""}${now?" now":""}"><td class="t"><span>${esc(t)}</span></td><td class="k"><span>${esc(k)}</span></td><td class="n"><button type="button" data-open="${at}">${o.n?esc(o.n):todo(cur,"숙소 정하기")}${at==="stay"?moreHtml(cur):""}</button></td><td class="g">${o.n&&o.q?`<a href="${naver(o.q)}" target="_blank" rel="noopener" aria-label="${esc(o.n)} 네이버지도">${I.nav}</a>`:""}</td></tr>`;
 }
 const todo=(i,s)=>`<span class="todo">${s}<small>${esc(AREA[i][1])}</small></span>`;
 function drawDay(){
-  const b=DAYS[cur],d=dayOf(cur),now=nowRow();
-  $("day").innerHTML=`<h1>${esc(b.t)}</h1>
+  const b=DAYS[cur],d=dayOf(cur),now=nowRow(),k=RISK[cur];
+  $("day").innerHTML=`<h1>${esc(b.t)}</h1>${k?`<p class="warn"><b>운전 ${k[0]} · ${k[1]}</b>${k[2]}<small>1/2 아침 예보 기준</small></p>`:""}
    <table class="sch"><colgroup><col style="width:56px"><col style="width:48px"><col><col style="width:46px"></colgroup><thead><tr><th scope="col">시간</th><th scope="col">종류</th><th scope="col">내용</th><th scope="col">지도</th></tr></thead><tbody>${d.rows.map((r,i)=>line(r.t,r.k,r,i,i===now)).join("")}${d.stay?line("밤","숙소",d.stay,"stay"):""}</tbody></table>
    <button type="button" class="gray" data-add style="margin-top:14px">일정 추가</button>
    ${S[cur]?'<button type="button" class="text" data-reset>이 날을 처음 일정으로</button>':""}
@@ -622,7 +637,7 @@ function drawPlaces(){
   $("places").innerHTML=`<h1>날짜별로 정하기</h1>
    <table class="all"><colgroup><col style="width:64px"><col style="width:56px"><col></colgroup><thead><tr><th scope="col">날짜</th><th scope="col">종류</th><th scope="col">정한 곳</th></tr></thead>${DAYS.map((b,i)=>{
      const d=dayOf(i),L=d.rows.map((r,j)=>[r.k,r,j]).filter(x=>PLACEK.includes(x[0]));if(d.stay)L.push(["숙소",d.stay,"stay"]);
-     return L.length?`<tbody>${L.map(([k,o,at],n)=>`<tr>${n?"":`<th scope="rowgroup" rowspan="${L.length}" class="d">${b.d}<small>${b.w}</small><small>${b.c}</small></th>`}<td class="k"><span>${esc(k)}</span></td><td class="n"><button type="button" data-day="${i}" data-open="${at}">${o.n?esc(o.n):todo(i,"숙소 정하기")}</button></td></tr>`).join("")}</tbody>`:""}).join("")}</table><p class="net"></p>`;drawNet();
+     return L.length?`<tbody>${L.map(([k,o,at],n)=>`<tr>${n?"":`<th scope="rowgroup" rowspan="${L.length}" class="d">${b.d}<small>${b.w}</small><small>${b.c}</small></th>`}<td class="k"><span>${esc(k)}</span></td><td class="n"><button type="button" data-day="${i}" data-open="${at}">${o.n?esc(o.n):todo(i,"숙소 정하기")}${at==="stay"?moreHtml(i):""}</button></td></tr>`).join("")}</tbody>`:""}).join("")}</table><p class="net"></p>`;drawNet();
 }
 function draw(){
   [...$("strip").children].forEach((b,i)=>b.setAttribute("aria-current",i===cur));
